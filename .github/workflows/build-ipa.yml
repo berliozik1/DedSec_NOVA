@@ -1,15 +1,66 @@
 name: Build DedSec IPA
-on: [push, workflow_dispatch]
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: mkdir -p www && ([ -f DedSec.html ] && cp DedSec.html www/index.html || true) && ([ -f www/DedSec.html ] && cp www/DedSec.html www/index.html || true) && test -f www/index.html || echo "<h1>DedSec</h1>" > www/index.html && npm init -y && npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6 && npx cap init DedSec com.dedsec.app --web-dir=www && npx cap add ios && npx cap sync ios && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" archive CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO PROVISIONING_PROFILE_SPECIFIER="" ENABLE_USER_SCRIPT_SANDBOXING=NO && mkdir -p "$RUNNER_TEMP/Payload" && cp -R "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/Payload/" && (cd "$RUNNER_TEMP" && zip -r DedSec.ipa Payload)
-      - uses: actions/upload-artifact@v4
+
+      - name: Prepare web folder
+        run: |
+          mkdir -p www
+          if [ -f "www/index.html" ]; then
+            echo "Found www/index.html"
+          elif [ -f "DedSec.html" ]; then
+            cp "DedSec.html" "www/index.html"
+          elif [ -f "www/DedSec.html" ]; then
+            cp "www/DedSec.html" "www/index.html"
+          else
+            echo "<h1>DedSec</h1>" > "www/index.html"
+          fi
+
+      - name: Install Capacitor and build iOS project
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
+          npx cap init DedSec com.dedsec.app --web-dir=www
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Archive IPA
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            archive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            ENABLE_USER_SCRIPT_SANDBOXING=NO
+
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          zip -r DedSec.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
         with:
           name: DedSec-IPA
           path: ${{ runner.temp }}/DedSec.ipa
