@@ -1,0 +1,3339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DedSec">
+<title>DedSec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+ДИЗАЙН-ТОКЕНЫ И 5 ЦВЕТОВЫХ ТЕМ (DEDSEC, MARIO, ЗЕЛЁНАЯ, СИНЯЯ, ЛИЛОВАЯ)
+===================================================================== */
+:root {
+--bg-main: #060C09;
+--bg-surface: rgba(13, 24, 19, 0.86);
+--bg-card: rgba(19, 34, 27, 0.9);
+--bg-field: rgba(11, 20, 16, 0.92);
+--accent: #10B981;
+--accent-2: #34D399;
+--accent-3: #059669;
+--shimmer-grad: linear-gradient(90deg, #A7F3D0, #10B981, #34D399, #6EE7B7, #A7F3D0);
+--btn-grad: linear-gradient(135deg, #065F46 0%, #059669 50%, #10B981 100%);
+--msg-out: linear-gradient(135deg, #065F46 0%, #047857 100%);
+--msg-in: rgba(19, 34, 27, 0.95);
+--bg-aura-1: rgba(16, 185, 129, 0.24);
+--bg-aura-2: rgba(5, 150, 105, 0.18);
+--text-primary: #ECFDF5;
+--text-secondary: #A7F3D0;
+--text-muted: #5C8371;
+--border-subtle: rgba(16, 185, 129, 0.22);
+--danger: #EF4444;
+--safe-top: env(safe-area-inset-top, 20px);
+--safe-bottom: env(safe-area-inset-bottom, 20px);
+}
+body[data-theme="blue"] {
+--bg-main: #050912;
+--bg-surface: rgba(11, 20, 38, 0.86);
+--bg-card: rgba(16, 29, 54, 0.9);
+--bg-field: rgba(9, 16, 31, 0.92);
+--accent: #3B82F6;
+--accent-2: #38BDF8;
+--accent-3: #2563EB;
+--shimmer-grad: linear-gradient(90deg, #BAE6FD, #3B82F6, #38BDF8, #60A5FA, #BAE6FD);
+--btn-grad: linear-gradient(135deg, #1E3A8A 0%, #2563EB 50%, #38BDF8 100%);
+--msg-out: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
+--msg-in: rgba(16, 29, 54, 0.95);
+--bg-aura-1: rgba(59, 130, 246, 0.26);
+--bg-aura-2: rgba(56, 189, 248, 0.18);
+--text-primary: #F0F9FF;
+--text-secondary: #BAE6FD;
+--text-muted: #64748B;
+--border-subtle: rgba(56, 189, 248, 0.24);
+}
+body[data-theme="purple"] {
+--bg-main: #0B0612;
+--bg-surface: rgba(23, 13, 38, 0.86);
+--bg-card: rgba(34, 19, 56, 0.9);
+--bg-field: rgba(18, 10, 30, 0.92);
+--accent: #A855F7;
+--accent-2: #E879F9;
+--accent-3: #7E22CE;
+--shimmer-grad: linear-gradient(90deg, #F5D0FE, #A855F7, #E879F9, #C084FC, #F5D0FE);
+--btn-grad: linear-gradient(135deg, #581C87 0%, #7E22CE 50%, #C026D3 100%);
+--msg-out: linear-gradient(135deg, #6B21A8 0%, #9333EA 100%);
+--msg-in: rgba(34, 19, 56, 0.95);
+--bg-aura-1: rgba(168, 85, 247, 0.26);
+--bg-aura-2: rgba(232, 121, 249, 0.18);
+--text-primary: #FAF5FF;
+--text-secondary: #F5D0FE;
+--text-muted: #866B9C;
+--border-subtle: rgba(192, 132, 252, 0.24);
+}
+/* ТЕМА 1 (ОСНОВНАЯ): WATCH DOGS 2 / DEDSEC */
+body[data-theme="dedsec"] {
+--bg-main: #050505;
+--bg-surface: rgba(10, 10, 12, 0.94);
+--bg-card: #111115;
+--bg-field: #08080A;
+--accent: #BD00FF;
+--accent-2: #00F0FF;
+--accent-3: #FFFFFF;
+--shimmer-grad: linear-gradient(90deg, #FFFFFF, #BD00FF, #00F0FF, #FFFFFF, #BD00FF);
+--btn-grad: linear-gradient(90deg, #9D00FF 0%, #BD00FF 50%, #7000FF 100%);
+--msg-out: linear-gradient(135deg, #8F00FF 0%, #BD00FF 100%);
+--msg-in: #111114;
+--bg-aura-1: rgba(189, 0, 255, 0.24);
+--bg-aura-2: rgba(0, 240, 255, 0.16);
+--text-primary: #FFFFFF;
+--text-secondary: #E0AAFF;
+--text-muted: #8E8E98;
+--border-subtle: #FFFFFF;
+--danger: #FF2A6D;
+}
+/* ТЕМА 5: SUPER MARIO BROS (8-BIT NES WORLD) */
+body[data-theme="mario"] {
+--bg-main: #5C94FC;
+--bg-surface: rgba(251, 208, 0, 0.96);
+--bg-card: #FFF8DC;
+--bg-field: #FFFFFF;
+--accent: #E52521;
+--accent-2: #43B047;
+--accent-3: #FBD000;
+--shimmer-grad: linear-gradient(90deg, #E52521, #FF8C00, #E52521, #B91C1C, #E52521);
+--btn-grad: linear-gradient(180deg, #FF3B30 0%, #E52521 100%);
+--msg-out: linear-gradient(180deg, #52C41A 0%, #389E0D 100%);
+--msg-in: #FFFFFF;
+--bg-aura-1: rgba(255, 255, 255, 0.12);
+--bg-aura-2: rgba(251, 208, 0, 0.15);
+--text-primary: #1A1A1A;
+--text-secondary: #B91C1C;
+--text-muted: #5C4033;
+--border-subtle: #000000;
+--danger: #B91C1C;
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+html, body {
+height: 100%;
+width: 100%;
+background-color: var(--bg-main);
+color: var(--text-primary);
+overflow: hidden;
+user-select: none;
+transition: background-color 0.4s ease, color 0.4s ease;
+}
+/* =====================================================================
+ПЕРЕЛИВАЮЩИЙСЯ ЖИВОЙ ФОН И ШРИФТЫ
+===================================================================== */
+.shimmer-bg {
+position: fixed;
+inset: -40%;
+z-index: 0;
+pointer-events: none;
+background:
+radial-gradient(circle at 25% 25%, var(--bg-aura-1) 0%, transparent 45%),
+radial-gradient(circle at 75% 75%, var(--bg-aura-2) 0%, transparent 48%),
+radial-gradient(circle at 50% 10%, var(--bg-aura-1) 0%, transparent 40%);
+animation: auraFloat 11s ease-in-out infinite alternate;
+}
+@keyframes auraFloat {
+0% { transform: translate(-4%, -3%) scale(1) rotate(0deg); }
+50% { transform: translate(4%, 3%) scale(1.06) rotate(4deg); }
+100% { transform: translate(-2%, 5%) scale(1.02) rotate(-3deg); }
+}
+@keyframes shimmerFlow {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+@keyframes dedsecGlitch {
+0%, 92%, 100% { transform: translate(0, 0) skewX(0deg); text-shadow: 3px 3px 0px #BD00FF, -2px -2px 0px #00F0FF; }
+94% { transform: translate(-3px, 1px) skewX(-6deg); text-shadow: -3px 2px 0px #00F0FF, 3px -2px 0px #BD00FF; }
+96% { transform: translate(3px, -1px) skewX(5deg); text-shadow: 4px 0px 0px #BD00FF, -4px 0px 0px #00F0FF; }
+98% { transform: translate(-1px, 0) skewX(0deg); }
+}
+@keyframes ditherScroll {
+0% { background-position: 0 0, 2px 2px; }
+100% { background-position: 32px 32px, 34px 34px; }
+}
+@keyframes floatArtA {
+0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+50% { transform: translate(10px, -14px) rotate(-2deg); }
+}
+@keyframes floatArtB {
+0%, 100% { transform: translate(0, 0) rotate(5deg); }
+50% { transform: translate(-12px, 12px) rotate(9deg); }
+}
+@keyframes pulseFox {
+0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.16; }
+50% { transform: scale(1.07) rotate(-4deg); opacity: 0.24; }
+}
+.shimmer-text {
+background: var(--shimmer-grad);
+background-size: 280% 280%;
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: shimmerFlow 3.8s ease-in-out infinite;
+}
+.shimmer-border {
+position: relative;
+border: 1px solid var(--border-subtle);
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+/* =====================================================================
+СПЕЦИАЛЬНАЯ СТИЛИЗАЦИЯ WATCH DOGS 2 / DEDSEC (АНИМИРОВАННЫЕ ОБОИ)
+===================================================================== */
+.dedsec-backdrop {
+display: none;
+position: fixed;
+inset: 0;
+z-index: 0;
+pointer-events: none;
+overflow: hidden;
+}
+body[data-theme="dedsec"] .dedsec-backdrop {
+display: block;
+}
+.dedsec-dither-layer {
+position: absolute;
+inset: -32px;
+opacity: 0.24;
+background-image:
+radial-gradient(#FFFFFF 1px, transparent 1px),
+radial-gradient(#BD00FF 1px, transparent 1px);
+background-size: 6px 6px;
+background-position: 0 0, 3px 3px;
+animation: ditherScroll 6s linear infinite;
+}
+.dedsec-skull-art {
+position: absolute;
+right: -20px;
+bottom: 70px;
+width: 230px;
+height: 230px;
+opacity: 0.2;
+image-rendering: pixelated;
+animation: floatArtA 5.5s ease-in-out infinite;
+}
+.dedsec-hoodie-art {
+position: absolute;
+left: -18px;
+top: 64px;
+width: 205px;
+height: 205px;
+opacity: 0.18;
+image-rendering: pixelated;
+animation: floatArtB 6.2s ease-in-out infinite;
+}
+.dedsec-fox-art {
+position: absolute;
+right: 12px;
+top: 84px;
+width: 145px;
+height: 145px;
+opacity: 0.17;
+image-rendering: pixelated;
+animation: pulseFox 4.8s ease-in-out infinite;
+}
+.dedsec-wrench-art {
+position: absolute;
+left: 16px;
+bottom: 92px;
+width: 140px;
+height: 140px;
+opacity: 0.17;
+image-rendering: pixelated;
+animation: floatArtA 4.4s ease-in-out infinite reverse;
+}
+.dedsec-sticker-banner {
+display: none;
+margin: 0 auto 14px;
+padding: 6px 12px;
+background: #050505;
+border: 2px solid #FFFFFF;
+box-shadow: 4px 4px 0px #00F0FF;
+font-family: "Press Start 2P", monospace;
+font-size: 9px;
+color: #00F0FF;
+letter-spacing: 1px;
+text-transform: uppercase;
+width: fit-content;
+}
+body[data-theme="dedsec"] .dedsec-sticker-banner {
+display: block;
+}
+body[data-theme="dedsec"] .nova-hero-title {
+font-family: "Press Start 2P", monospace;
+font-size: 36px;
+letter-spacing: 3px;
+animation: shimmerFlow 3s ease infinite, dedsecGlitch 4s infinite;
+}
+body[data-theme="dedsec"] .header-brand,
+body[data-theme="dedsec"] .auth-form-title,
+body[data-theme="dedsec"] .modal-title,
+body[data-theme="dedsec"] .profile-display-name,
+body[data-theme="dedsec"] .empty-state-btn,
+body[data-theme="dedsec"] .btn-nova,
+body[data-theme="dedsec"] .btn-nova-outline,
+body[data-theme="dedsec"] .quick-reply-btn {
+font-family: "Silkscreen", monospace;
+letter-spacing: 0.5px;
+}
+body[data-theme="dedsec"] .auth-card,
+body[data-theme="dedsec"] .contact-item,
+body[data-theme="dedsec"] .settings-section,
+body[data-theme="dedsec"] .modal-box,
+body[data-theme="dedsec"] .profile-info-card,
+body[data-theme="dedsec"] .theme-option,
+body[data-theme="dedsec"] .icon-btn,
+body[data-theme="dedsec"] .btn-pill,
+body[data-theme="dedsec"] .btn-plus,
+body[data-theme="dedsec"] .bulk-btn,
+body[data-theme="dedsec"] .empty-state-btn,
+body[data-theme="dedsec"] .quick-reply-btn {
+border-radius: 3px;
+border: 2px solid #FFFFFF;
+box-shadow: 4px 4px 0px #BD00FF;
+}
+body[data-theme="dedsec"] .btn-nova,
+body[data-theme="dedsec"] .btn-nova-outline {
+border-radius: 3px;
+border: 2px solid #FFFFFF;
+box-shadow: 4px 4px 0px #00F0FF;
+}
+body[data-theme="dedsec"] .ios-input,
+body[data-theme="dedsec"] #msg-input {
+border-radius: 3px;
+border: 2px solid #BD00FF;
+background: #050505;
+}
+body[data-theme="dedsec"] .msg-bubble {
+border-radius: 3px;
+border: 1.5px solid #FFFFFF;
+}
+body[data-theme="dedsec"] .msg-out {
+box-shadow: 3px 3px 0px #00F0FF;
+}
+body[data-theme="dedsec"] .msg-in {
+box-shadow: 3px 3px 0px #BD00FF;
+}
+body[data-theme="dedsec"] .avatar-circle,
+body[data-theme="dedsec"] .tg-header-avatar,
+body[data-theme="dedsec"] .profile-big-avatar {
+border-radius: 3px;
+border: 2px solid #FFFFFF;
+box-shadow: 3px 3px 0px #00F0FF;
+font-family: "Press Start 2P", monospace;
+}
+body[data-theme="dedsec"] .theme-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+/* =====================================================================
+СПЕЦИАЛЬНАЯ СТИЛИЗАЦИЯ SUPER MARIO BROS (ОБОИ, БЛОКИ, ШРИФТЫ)
+===================================================================== */
+.mario-backdrop {
+display: none;
+position: fixed;
+inset: 0;
+z-index: 0;
+pointer-events: none;
+overflow: hidden;
+background: linear-gradient(180deg, #5C94FC 0%, #85B2FF 84%, #C84C0C 84%, #C84C0C 100%);
+}
+body[data-theme="mario"] .mario-backdrop {
+display: block;
+}
+body[data-theme="mario"] .shimmer-bg {
+display: none;
+}
+@keyframes cloudDrift {
+0% { transform: translateX(-120px); }
+100% { transform: translateX(calc(100vw + 120px)); }
+}
+@keyframes coinSpin {
+0%, 100% { transform: scaleX(1) translateY(0); }
+50% { transform: scaleX(0.35) translateY(-6px); }
+}
+.mario-cloud {
+position: absolute;
+width: 96px;
+height: 48px;
+image-rendering: pixelated;
+animation: cloudDrift 22s linear infinite;
+}
+.mario-qblock {
+position: absolute;
+width: 44px;
+height: 44px;
+image-rendering: pixelated;
+animation: coinSpin 2.6s ease-in-out infinite;
+}
+.mario-ground-bricks {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+height: 16%;
+background-color: #C84C0C;
+background-image:
+linear-gradient(335deg, #000 2px, transparent 2px),
+linear-gradient(155deg, #000 2px, transparent 2px),
+linear-gradient(335deg, #FC9838 2px, transparent 2px),
+linear-gradient(155deg, #FC9838 2px, transparent 2px);
+background-size: 32px 32px;
+background-position: 0 0, 16px 16px, 2px 2px, 18px 18px;
+border-top: 4px solid #000000;
+z-index: 3;
+}
+/* Большой живой замок Грибного Королевства с персонажами */
+.mario-castle-scene {
+position: absolute;
+bottom: 16%;
+left: 50%;
+transform: translateX(-50%);
+width: 340px;
+height: 290px;
+z-index: 2;
+image-rendering: pixelated;
+}
+@keyframes peachWindowCycle {
+0%, 15% { opacity: 0; transform: translateY(10px); }
+22%, 48% { opacity: 1; transform: translateY(0); }
+55%, 100% { opacity: 0; transform: translateY(10px); }
+}
+@keyframes toadWindowCycle {
+0%, 45% { opacity: 0; transform: translateY(8px); }
+52%, 78% { opacity: 1; transform: translateY(0); }
+85%, 100% { opacity: 0; transform: translateY(8px); }
+}
+@keyframes luigiCelebrate {
+0%, 10% { transform: translateX(0) translateY(0); opacity: 0; }
+18% { transform: translateX(28px) translateY(0); opacity: 1; }
+26% { transform: translateX(36px) translateY(-16px); }
+34% { transform: translateX(42px) translateY(0); }
+42% { transform: translateX(48px) translateY(-16px); }
+50% { transform: translateX(52px) translateY(0); opacity: 1; }
+62%, 100% { transform: translateX(0) translateY(0); opacity: 0; }
+}
+@keyframes yoshiPatrol {
+0% { transform: translateX(-110px) scaleX(1); }
+48% { transform: translateX(110px) scaleX(1); }
+50% { transform: translateX(110px) scaleX(-1); }
+98% { transform: translateX(-110px) scaleX(-1); }
+100% { transform: translateX(-110px) scaleX(1); }
+}
+@keyframes flagWave {
+0%, 100% { transform: skewY(0deg); }
+50% { transform: skewY(-10deg); }
+}
+.castle-peach {
+animation: peachWindowCycle 9s ease-in-out infinite;
+}
+.castle-toad {
+animation: toadWindowCycle 9s ease-in-out infinite;
+}
+.castle-luigi {
+animation: luigiCelebrate 8s ease-in-out infinite;
+}
+.castle-yoshi {
+animation: yoshiPatrol 12s linear infinite;
+transform-origin: center;
+}
+.castle-flag {
+animation: flagWave 1.4s ease-in-out infinite;
+transform-origin: left center;
+}
+body[data-theme="mario"] .nova-hero-title {
+font-family: "Press Start 2P", monospace;
+font-size: 34px;
+letter-spacing: 2px;
+background: none;
+-webkit-text-fill-color: #FBD000;
+color: #FBD000;
+text-shadow: 4px 4px 0px #000000, -2px -2px 0px #E52521;
+animation: none;
+}
+body[data-theme="mario"] .header-brand,
+body[data-theme="mario"] .auth-form-title,
+body[data-theme="mario"] .modal-title,
+body[data-theme="mario"] .profile-display-name,
+body[data-theme="mario"] .empty-state-btn,
+body[data-theme="mario"] .btn-nova,
+body[data-theme="mario"] .btn-nova-outline,
+body[data-theme="mario"] .quick-reply-btn {
+font-family: "Silkscreen", monospace;
+}
+body[data-theme="mario"] .auth-card,
+body[data-theme="mario"] .settings-section,
+body[data-theme="mario"] .modal-box,
+body[data-theme="mario"] .profile-info-card {
+background: #FBD000;
+border: 4px solid #000000;
+border-radius: 6px;
+box-shadow: 6px 6px 0px #000000;
+}
+body[data-theme="mario"] .contact-item,
+body[data-theme="mario"] .theme-option,
+body[data-theme="mario"] .icon-btn,
+body[data-theme="mario"] .btn-pill,
+body[data-theme="mario"] .btn-plus,
+body[data-theme="mario"] .bulk-btn,
+body[data-theme="mario"] .empty-state-btn,
+body[data-theme="mario"] .quick-reply-btn {
+background: #FFFFFF;
+color: #1A1A1A;
+border: 3px solid #000000;
+border-radius: 6px;
+box-shadow: 4px 4px 0px #000000;
+}
+body[data-theme="mario"] .btn-nova {
+background: #E52521;
+border: 3px solid #000000;
+border-radius: 6px;
+box-shadow: 4px 4px 0px #000000;
+color: #FFFFFF;
+}
+body[data-theme="mario"] .btn-nova-outline {
+background: #43B047;
+border: 3px solid #000000;
+border-radius: 6px;
+box-shadow: 4px 4px 0px #000000;
+color: #FFFFFF;
+}
+body[data-theme="mario"] .btn-nova-outline .shimmer-text,
+body[data-theme="mario"] .btn-pill .shimmer-text,
+body[data-theme="mario"] .btn-plus .shimmer-text,
+body[data-theme="mario"] .empty-state-btn .shimmer-text,
+body[data-theme="mario"] .contact-name.shimmer-text,
+body[data-theme="mario"] .tg-header-name.shimmer-text,
+body[data-theme="mario"] .profile-display-name.shimmer-text,
+body[data-theme="mario"] .auth-form-title.shimmer-text,
+body[data-theme="mario"] .modal-title.shimmer-text {
+background: none;
+-webkit-text-fill-color: currentColor;
+animation: none;
+}
+body[data-theme="mario"] .header-brand.shimmer-text {
+background: none;
+-webkit-text-fill-color: #E52521;
+text-shadow: 2px 2px 0px #000000;
+animation: none;
+}
+body[data-theme="mario"] .app-header,
+body[data-theme="mario"] .tg-chat-header,
+body[data-theme="mario"] .bottom-bar,
+body[data-theme="mario"] .chat-input-bar,
+body[data-theme="mario"] .quick-replies-bar {
+background: #FBD000;
+border-color: #000000;
+border-width: 3px;
+}
+body[data-theme="mario"] .nav-tab {
+color: #5C4033;
+}
+body[data-theme="mario"] .nav-tab.active {
+color: #E52521;
+}
+body[data-theme="mario"] .ios-input,
+body[data-theme="mario"] #msg-input {
+background: #FFFFFF;
+color: #000000;
+border: 3px solid #000000;
+border-radius: 6px;
+}
+body[data-theme="mario"] .msg-bubble {
+border: 3px solid #000000;
+border-radius: 8px;
+box-shadow: 3px 3px 0px #000000;
+}
+body[data-theme="mario"] .msg-in {
+background: #FFFFFF;
+color: #000000;
+}
+body[data-theme="mario"] .avatar-circle,
+body[data-theme="mario"] .tg-header-avatar,
+body[data-theme="mario"] .profile-big-avatar {
+border-radius: 6px;
+border: 3px solid #000000;
+box-shadow: 3px 3px 0px #000000;
+background: #E52521;
+}
+/* =====================================================================
+СЦЕНА ПРИВЕТСТВИЯ MARIO (ТРУБА, КОМИКС-ОБЛАЧКО, ПРОБЕЖКА МИМО КАМЕРЫ)
+===================================================================== */
+#mario-welcome-overlay {
+position: fixed;
+inset: 0;
+z-index: 60;
+display: none;
+flex-direction: column;
+align-items: center;
+justify-content: flex-end;
+background: linear-gradient(180deg, #5C94FC 0%, #85B2FF 80%, #C84C0C 80%, #C84C0C 100%);
+overflow: hidden;
+pointer-events: all;
+}
+#mario-welcome-overlay.active {
+display: flex;
+}
+.mario-stage-ground {
+width: 100%;
+height: 20%;
+background-color: #C84C0C;
+background-image:
+linear-gradient(335deg, #000 2px, transparent 2px),
+linear-gradient(155deg, #000 2px, transparent 2px);
+background-size: 28px 28px;
+border-top: 4px solid #000000;
+position: relative;
+z-index: 4;
+}
+.mario-speech-bubble {
+position: absolute;
+bottom: calc(20% + 215px);
+background: #FFFFFF;
+color: #000000;
+border: 4px solid #000000;
+border-radius: 14px;
+padding: 16px 20px;
+max-width: 84%;
+font-family: "Press Start 2P", monospace;
+font-size: 14px;
+line-height: 1.6;
+box-shadow: 6px 6px 0px #000000;
+opacity: 0;
+transform: scale(0.7) translateY(12px);
+transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+z-index: 5;
+text-align: center;
+}
+.mario-speech-bubble.visible {
+opacity: 1;
+transform: scale(1) translateY(0);
+}
+.mario-speech-bubble::after {
+content: "";
+position: absolute;
+bottom: -18px;
+left: 50%;
+transform: translateX(-50%);
+border-width: 18px 14px 0;
+border-style: solid;
+border-color: #000000 transparent transparent;
+}
+.mario-pipe-actor {
+position: absolute;
+bottom: calc(20% + 24px);
+width: 88px;
+height: 112px;
+z-index: 2;
+transform: translateY(115px);
+transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+image-rendering: pixelated;
+}
+.mario-pipe-actor.emerged {
+transform: translateY(-76px);
+}
+.mario-warp-pipe {
+position: absolute;
+bottom: 20%;
+width: 118px;
+height: 110px;
+z-index: 3;
+image-rendering: pixelated;
+}
+.mario-camera-wipe {
+position: fixed;
+bottom: 8%;
+left: -420px;
+width: 380px;
+height: 440px;
+z-index: 70;
+pointer-events: none;
+display: none;
+image-rendering: pixelated;
+filter: drop-shadow(10px 10px 0px rgba(0, 0, 0, 0.55));
+}
+.mario-camera-wipe.running {
+display: block;
+animation: marioCloseRun 2.15s cubic-bezier(0.08, 0.85, 0.25, 1) forwards;
+}
+@keyframes marioCloseRun {
+0% { transform: translateX(-10vw) scale(1.15) rotate(-4deg); }
+38% { transform: translateX(48vw) scale(1.22) translateY(-18px) rotate(3deg); }
+72% { transform: translateX(92vw) scale(1.18) translateY(0px) rotate(-2deg); }
+100% { transform: translateX(155vw) scale(1.15) rotate(0deg); }
+}
+/* =====================================================================
+УПРАВЛЕНИЕ ЭКРАНАМИ
+===================================================================== */
+.screen {
+position: fixed;
+inset: 0;
+z-index: 10;
+display: none;
+flex-direction: column;
+width: 100%;
+height: 100%;
+}
+.screen.active {
+display: flex;
+animation: screenFadeIn 0.28s ease;
+}
+@keyframes screenFadeIn {
+from { opacity: 0; transform: scale(0.985); }
+to { opacity: 1; transform: scale(1); }
+}
+/* =====================================================================
+ЭКРАН 1: АВТОРИЗАЦИЯ И РЕГИСТРАЦИЯ
+===================================================================== */
+#auth-screen {
+padding: calc(var(--safe-top) + 12px) 24px calc(var(--safe-bottom) + 24px);
+justify-content: space-between;
+}
+.auth-top-bar {
+display: flex;
+align-items: center;
+justify-content: flex-start;
+width: 100%;
+}
+.icon-btn {
+width: 44px;
+height: 44px;
+border-radius: 14px;
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+color: var(--accent-2);
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+backdrop-filter: blur(16px);
+transition: transform 0.14s ease, border-color 0.2s ease;
+}
+.icon-btn:active {
+transform: scale(0.93);
+}
+.auth-center {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+width: 100%;
+max-width: 380px;
+margin: auto;
+}
+.nova-hero-title {
+font-size: 56px;
+font-weight: 900;
+letter-spacing: 10px;
+text-transform: uppercase;
+margin-bottom: 36px;
+text-align: center;
+padding-left: 10px;
+}
+.auth-card {
+width: 100%;
+background: var(--bg-surface);
+backdrop-filter: blur(24px);
+-webkit-backdrop-filter: blur(24px);
+border-radius: 26px;
+padding: 24px 20px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+.auth-choice-group {
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+.auth-form-group {
+display: none;
+flex-direction: column;
+gap: 14px;
+}
+.auth-form-group.visible {
+display: flex;
+}
+.auth-form-title {
+font-size: 18px;
+font-weight: 700;
+text-align: center;
+margin-bottom: 4px;
+}
+.ios-input {
+width: 100%;
+height: 52px;
+background: var(--bg-field);
+border: 1px solid var(--border-subtle);
+border-radius: 15px;
+padding: 0 16px;
+font-size: 16px;
+color: var(--text-primary);
+outline: none;
+user-select: text;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ios-input::placeholder {
+color: var(--text-muted);
+}
+.ios-input:focus {
+border-color: var(--accent-2);
+box-shadow: 0 0 0 3px var(--bg-aura-1);
+}
+.btn-nova {
+width: 100%;
+height: 52px;
+border-radius: 15px;
+border: 1px solid rgba(255, 255, 255, 0.14);
+background: var(--btn-grad);
+background-size: 200% 200%;
+animation: shimmerFlow 4s ease infinite;
+color: #FFFFFF;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: transform 0.14s ease, opacity 0.2s ease;
+}
+.btn-nova:active {
+transform: scale(0.97);
+}
+.btn-nova-outline {
+width: 100%;
+height: 52px;
+border-radius: 15px;
+border: 1px solid var(--border-subtle);
+background: var(--bg-field);
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: transform 0.14s ease;
+}
+.btn-nova-outline:active {
+transform: scale(0.97);
+}
+.btn-back-link {
+background: none;
+border: none;
+color: var(--text-muted);
+font-size: 14px;
+padding: 6px;
+cursor: pointer;
+text-align: center;
+}
+/* =====================================================================
+ЭКРАН 2: ПРИВЕТСТВЕННАЯ ЗАСТАВКА
+===================================================================== */
+#welcome-screen {
+align-items: center;
+justify-content: center;
+padding: 32px;
+text-align: center;
+z-index: 30;
+background: var(--bg-main);
+}
+.welcome-box {
+animation: welcomePop 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes welcomePop {
+0% { opacity: 0; transform: translateY(18px) scale(0.94); }
+100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.welcome-sub {
+font-size: 13px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(--text-muted);
+margin-bottom: 12px;
+}
+.welcome-text {
+font-size: 28px;
+font-weight: 800;
+line-height: 1.3;
+}
+/* =====================================================================
+ЭКРАН 3: ГЛАВНОЕ ОКНО (КОНТАКТЫ И НАСТРОЙКИ)
+===================================================================== */
+#main-screen {
+justify-content: space-between;
+}
+.app-header {
+padding: calc(var(--safe-top) + 8px) 18px 12px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+background: var(--bg-surface);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid var(--border-subtle);
+z-index: 5;
+}
+.header-brand {
+font-size: 22px;
+font-weight: 900;
+letter-spacing: 4px;
+text-transform: uppercase;
+}
+.header-actions {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.btn-pill {
+padding: 7px 14px;
+border-radius: 12px;
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: transform 0.12s ease;
+}
+.btn-pill:active {
+transform: scale(0.94);
+}
+.btn-plus {
+width: 36px;
+height: 36px;
+border-radius: 12px;
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+font-weight: 600;
+line-height: 1;
+cursor: pointer;
+transition: transform 0.12s ease;
+}
+.btn-plus:active {
+transform: scale(0.92);
+}
+.tab-content {
+flex: 1;
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+padding: 14px 16px;
+display: none;
+flex-direction: column;
+}
+.tab-content.active {
+display: flex;
+}
+.empty-state {
+flex: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 14px;
+text-align: center;
+padding: 24px;
+}
+.empty-state-btn {
+font-size: 20px;
+font-weight: 700;
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+padding: 16px 28px;
+border-radius: 20px;
+cursor: pointer;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+transition: transform 0.14s ease;
+}
+.empty-state-btn:active {
+transform: scale(0.95);
+}
+.contact-list {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.contact-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 12px 14px;
+border-radius: 18px;
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+backdrop-filter: blur(14px);
+cursor: pointer;
+transition: transform 0.14s ease, border-color 0.2s ease;
+}
+.contact-item:active {
+transform: scale(0.985);
+}
+.contact-item.pinned {
+border-color: var(--accent-2);
+box-shadow: 0 4px 18px var(--bg-aura-1);
+}
+.select-circle {
+width: 24px;
+height: 24px;
+border-radius: 50%;
+border: 2px solid var(--text-muted);
+display: none;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+transition: all 0.18s ease;
+}
+body.selection-mode .select-circle {
+display: flex;
+}
+.contact-item.selected .select-circle {
+background: var(--accent);
+border-color: var(--accent-2);
+}
+.select-circle svg {
+width: 14px;
+height: 14px;
+stroke: #FFFFFF;
+stroke-width: 3;
+fill: none;
+opacity: 0;
+}
+.contact-item.selected .select-circle svg {
+opacity: 1;
+}
+.avatar-circle {
+width: 48px;
+height: 48px;
+border-radius: 50%;
+background: var(--btn-grad);
+border: 1px solid rgba(255, 255, 255, 0.18);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 19px;
+font-weight: 800;
+color: #FFFFFF;
+flex-shrink: 0;
+overflow: hidden;
+}
+.avatar-circle img,
+.tg-header-avatar img,
+.profile-big-avatar img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+image-rendering: pixelated;
+display: block;
+}
+.unread-badge {
+min-width: 22px;
+height: 22px;
+padding: 0 6px;
+border-radius: 11px;
+background: var(--accent);
+color: #FFFFFF;
+font-size: 12px;
+font-weight: 800;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+box-shadow: 0 0 10px var(--accent);
+}
+body[data-theme="dedsec"] .unread-badge {
+border-radius: 2px;
+background: #00F0FF;
+color: #050505;
+border: 1.5px solid #FFFFFF;
+font-family: "Press Start 2P", monospace;
+font-size: 10px;
+}
+body[data-theme="mario"] .unread-badge {
+border-radius: 4px;
+background: #E52521;
+color: #FBD000;
+border: 2px solid #000000;
+font-family: "Press Start 2P", monospace;
+font-size: 10px;
+}
+.quick-replies-bar {
+display: none;
+flex-direction: column;
+gap: 8px;
+padding: 10px 14px calc(var(--safe-bottom) + 10px);
+background: var(--bg-surface);
+backdrop-filter: blur(20px);
+border-top: 1px solid var(--border-subtle);
+}
+.quick-replies-bar.active {
+display: flex;
+}
+.quick-reply-btn {
+width: 100%;
+padding: 12px 14px;
+border-radius: 14px;
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+color: var(--text-primary);
+font-size: 14px;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+transition: transform 0.12s ease, border-color 0.2s ease;
+}
+.quick-reply-btn:active {
+transform: scale(0.98);
+}
+.contact-info {
+flex: 1;
+min-width: 0;
+}
+.contact-name-row {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+.contact-name {
+font-size: 17px;
+font-weight: 700;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.pin-badge {
+color: var(--accent-2);
+display: flex;
+align-items: center;
+}
+.contact-sub {
+font-size: 13px;
+color: var(--text-muted);
+margin-top: 2px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.bottom-bar {
+background: var(--bg-surface);
+backdrop-filter: blur(22px);
+border-top: 1px solid var(--border-subtle);
+padding: 10px 20px calc(var(--safe-bottom) + 8px);
+display: flex;
+align-items: center;
+justify-content: space-around;
+z-index: 6;
+}
+.nav-tabs-wrap {
+display: flex;
+width: 100%;
+justify-content: space-around;
+}
+body.selection-mode .nav-tabs-wrap {
+display: none;
+}
+.nav-tab {
+background: none;
+border: none;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+color: var(--text-muted);
+font-size: 11px;
+font-weight: 600;
+cursor: pointer;
+padding: 4px 20px;
+transition: color 0.2s ease;
+}
+.nav-tab.active {
+color: var(--accent-2);
+}
+.bulk-actions-wrap {
+display: none;
+width: 100%;
+align-items: center;
+justify-content: space-around;
+}
+body.selection-mode .bulk-actions-wrap {
+display: flex;
+}
+.bulk-btn {
+width: 48px;
+height: 44px;
+border-radius: 14px;
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+color: var(--text-primary);
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: transform 0.12s ease, background 0.2s ease;
+}
+.bulk-btn:active {
+transform: scale(0.92);
+}
+.bulk-btn.danger {
+color: var(--danger);
+border-color: rgba(239, 68, 68, 0.35);
+}
+.bulk-btn.confirm {
+background: var(--btn-grad);
+color: #FFFFFF;
+border: none;
+}
+/* =====================================================================
+ВКЛАДКА НАСТРОЕК
+===================================================================== */
+.settings-section {
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+border-radius: 20px;
+padding: 16px;
+margin-bottom: 16px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.settings-label {
+font-size: 13px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: var(--text-secondary);
+}
+.theme-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+}
+.theme-option {
+padding: 12px 8px;
+border-radius: 14px;
+border: 1.5px solid var(--border-subtle);
+background: var(--bg-field);
+color: var(--text-primary);
+font-size: 13px;
+font-weight: 600;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+cursor: pointer;
+}
+.theme-option.active {
+border-color: var(--accent-2);
+box-shadow: 0 0 16px var(--bg-aura-1);
+}
+.theme-swatch {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+}
+/* =====================================================================
+ЭКРАН 4: ЧАТ С ДРУГОМ
+===================================================================== */
+#chat-screen {
+justify-content: space-between;
+}
+.tg-chat-header {
+padding: calc(var(--safe-top) + 6px) 14px 10px;
+background: var(--bg-surface);
+backdrop-filter: blur(22px);
+border-bottom: 1px solid var(--border-subtle);
+display: flex;
+align-items: center;
+justify-content: space-between;
+z-index: 5;
+}
+.tg-back-btn {
+background: none;
+border: none;
+color: var(--accent-2);
+font-size: 16px;
+font-weight: 600;
+display: flex;
+align-items: center;
+gap: 4px;
+cursor: pointer;
+padding: 6px 4px;
+}
+.tg-friend-trigger {
+display: flex;
+align-items: center;
+gap: 10px;
+cursor: pointer;
+padding: 4px 6px;
+border-radius: 14px;
+}
+.tg-friend-meta {
+text-align: right;
+}
+.tg-header-name {
+font-size: 16px;
+font-weight: 700;
+}
+.tg-header-status {
+font-size: 11px;
+color: var(--accent-2);
+}
+.tg-header-avatar {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+background: var(--btn-grad);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 16px;
+font-weight: 800;
+color: #FFFFFF;
+overflow: hidden;
+}
+.chat-messages {
+flex: 1;
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+padding: 14px 14px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+.msg-row {
+display: flex;
+flex-direction: column;
+max-width: 78%;
+animation: msgPop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes msgPop {
+from { opacity: 0; transform: translateY(8px) scale(0.97); }
+to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.msg-row.me {
+align-self: flex-end;
+align-items: flex-end;
+}
+.msg-row.other {
+align-self: flex-start;
+align-items: flex-start;
+}
+.msg-bubble {
+padding: 10px 14px;
+border-radius: 18px;
+font-size: 16px;
+line-height: 1.38;
+word-wrap: break-word;
+user-select: text;
+}
+.msg-out {
+background: var(--msg-out);
+color: #FFFFFF;
+border-bottom-right-radius: 5px;
+}
+.msg-in {
+background: var(--msg-in);
+border: 1px solid var(--border-subtle);
+color: var(--text-primary);
+border-bottom-left-radius: 5px;
+}
+.msg-time {
+font-size: 10px;
+color: var(--text-muted);
+margin-top: 3px;
+padding: 0 4px;
+}
+.chat-input-bar {
+padding: 8px 12px calc(var(--safe-bottom) + 8px);
+background: var(--bg-surface);
+backdrop-filter: blur(20px);
+border-top: 1px solid var(--border-subtle);
+display: flex;
+align-items: center;
+gap: 8px;
+}
+#msg-input {
+flex: 1;
+height: 42px;
+border-radius: 21px;
+background: var(--bg-field);
+border: 1px solid var(--border-subtle);
+padding: 0 16px;
+font-size: 16px;
+color: var(--text-primary);
+outline: none;
+user-select: text;
+}
+.btn-send-msg {
+height: 42px;
+padding: 0 18px;
+border-radius: 21px;
+background: var(--btn-grad);
+border: none;
+color: #FFFFFF;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+}
+/* =====================================================================
+ЭКРАН 5: ПРОФИЛЬ ДРУГА
+===================================================================== */
+#profile-screen {
+padding: calc(var(--safe-top) + 10px) 20px calc(var(--safe-bottom) + 20px);
+gap: 20px;
+}
+.profile-hero {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+margin-top: 10px;
+}
+.profile-big-avatar {
+width: 96px;
+height: 96px;
+border-radius: 50%;
+background: var(--btn-grad);
+border: 2px solid var(--accent-2);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 38px;
+font-weight: 900;
+color: #FFFFFF;
+box-shadow: 0 12px 32px var(--bg-aura-1);
+overflow: hidden;
+}
+.profile-name-edit-row {
+display: flex;
+align-items: flex-start;
+justify-content: center;
+gap: 6px;
+margin-top: 4px;
+}
+.profile-display-name {
+font-size: 26px;
+font-weight: 800;
+}
+.btn-pencil {
+width: 30px;
+height: 30px;
+border-radius: 10px;
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+color: var(--accent-2);
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+margin-top: -6px;
+}
+.profile-info-card {
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+border-radius: 20px;
+padding: 16px 18px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+.profile-row-label {
+font-size: 12px;
+color: var(--text-muted);
+margin-bottom: 2px;
+}
+.profile-row-val {
+font-size: 16px;
+font-weight: 600;
+color: var(--text-primary);
+user-select: text;
+}
+/* =====================================================================
+МОДАЛЬНЫЕ ОКНА И УВЕДОМЛЕНИЯ
+===================================================================== */
+.modal-overlay {
+position: fixed;
+inset: 0;
+z-index: 40;
+background: rgba(0, 0, 0, 0.72);
+backdrop-filter: blur(10px);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 24px;
+}
+.modal-overlay.open {
+display: flex;
+}
+.modal-box {
+width: 100%;
+max-width: 350px;
+background: var(--bg-surface);
+border: 1px solid var(--border-subtle);
+border-radius: 24px;
+padding: 22px 20px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+.modal-title {
+font-size: 18px;
+font-weight: 700;
+text-align: center;
+}
+.modal-actions {
+display: flex;
+gap: 10px;
+margin-top: 4px;
+}
+#toast {
+position: fixed;
+top: calc(var(--safe-top) + 12px);
+left: 50%;
+transform: translateX(-50%) translateY(-20px);
+background: var(--bg-card);
+border: 1px solid var(--accent-2);
+color: var(--text-primary);
+padding: 10px 18px;
+border-radius: 16px;
+font-size: 13px;
+font-weight: 700;
+z-index: 90;
+opacity: 0;
+pointer-events: none;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#toast.show {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body data-theme="dedsec">
+<div class="shimmer-bg" aria-hidden="true"></div>
+<!-- Анимированные обои Watch Dogs 2 / DedSec -->
+<div class="dedsec-backdrop" aria-hidden="true">
+<div class="dedsec-dither-layer"></div>
+<svg class="dedsec-skull-art" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<rect x="4" y="2" width="8" height="2" fill="#FFFFFF"/>
+<rect x="3" y="4" width="10" height="6" fill="#FFFFFF"/>
+<rect x="5" y="6" width="2" height="2" fill="#050505"/>
+<rect x="9" y="6" width="2" height="2" fill="#050505"/>
+<rect x="7" y="8" width="2" height="1" fill="#BD00FF"/>
+<rect x="5" y="10" width="6" height="3" fill="#FFFFFF"/>
+<rect x="6" y="11" width="1" height="2" fill="#050505"/>
+<rect x="9" y="11" width="1" height="2" fill="#050505"/>
+</svg>
+<svg class="dedsec-hoodie-art" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path d="M5 1h6v2h2v10h-2v2H5v-2H3V3h2V1z" fill="#BD00FF"/>
+<rect x="5" y="4" width="6" height="6" fill="#050505"/>
+<rect x="5" y="6" width="6" height="2" fill="#00F0FF"/>
+<rect x="6" y="9" width="4" height="2" fill="#FFFFFF"/>
+</svg>
+<svg class="dedsec-fox-art" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path d="M2 2h2v3h8V2h2v7l-2 4H4L2 9V2z" fill="#00F0FF"/>
+<rect x="4" y="7" width="2" height="2" fill="#050505"/>
+<rect x="10" y="7" width="2" height="2" fill="#050505"/>
+<rect x="7" y="10" width="2" height="2" fill="#FFFFFF"/>
+</svg>
+<svg class="dedsec-wrench-art" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<rect x="2" y="3" width="12" height="9" fill="#FFFFFF"/>
+<rect x="3" y="5" width="4" height="3" fill="#050505"/>
+<rect x="9" y="5" width="4" height="3" fill="#050505"/>
+<rect x="4" y="6" width="2" height="1" fill="#BD00FF"/>
+<rect x="10" y="6" width="2" height="1" fill="#00F0FF"/>
+</svg>
+</div>
+<!-- Обои Super Mario Bros (Облака, блоки, большой живой замок с персонажами) -->
+<div class="mario-backdrop" aria-hidden="true">
+<svg class="mario-cloud" style="top: 8%; animation-duration: 24s;" viewBox="0 0 16 8" shape-rendering="crispEdges">
+<path d="M4 2h4v1h3v1h3v3H2V4h2V2z" fill="#FFFFFF"/>
+<rect x="3" y="6" width="10" height="1" fill="#B5E2FF"/>
+</svg>
+<svg class="mario-cloud" style="top: 20%; animation-duration: 31s; animation-delay: -11s;" viewBox="0 0 16 8" shape-rendering="crispEdges">
+<path d="M5 1h5v2h4v4H1V4h4V1z" fill="#FFFFFF"/>
+</svg>
+<svg class="mario-qblock" style="top: 13%; right: 24px;" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<rect width="16" height="16" fill="#000000"/>
+<rect x="1" y="1" width="14" height="14" fill="#FBD000"/>
+<rect x="2" y="2" width="1" height="1" fill="#000000"/>
+<rect x="13" y="2" width="1" height="1" fill="#000000"/>
+<rect x="2" y="13" width="1" height="1" fill="#000000"/>
+<rect x="13" y="13" width="1" height="1" fill="#000000"/>
+<path d="M6 4h4v1h1v3H9v1H7V7h2V5H7v2H5V5h1V4zm1 6h2v2H7v-2z" fill="#C84C0C"/>
+</svg>
+<!-- Большой замок с живыми персонажами -->
+<svg class="mario-castle-scene" viewBox="0 0 64 56" shape-rendering="crispEdges">
+<!-- Флагшток и флаг на главной башне -->
+<rect x="31" y="2" width="2" height="8" fill="#000000"/>
+<g class="castle-flag">
+<rect x="33" y="2" width="7" height="5" fill="#E52521"/>
+<rect x="35" y="3" width="3" height="3" fill="#FBD000"/>
+</g>
+<!-- Верхняя центральная башня -->
+<rect x="22" y="10" width="20" height="16" fill="#000000"/>
+<rect x="23" y="11" width="18" height="15" fill="#F8D8B0"/>
+<!-- Зубцы верхней башни -->
+<rect x="22" y="8" width="4" height="3" fill="#E52521"/>
+<rect x="30" y="8" width="4" height="3" fill="#E52521"/>
+<rect x="38" y="8" width="4" height="3" fill="#E52521"/>
+<!-- Окно Принцессы Пич -->
+<rect x="28" y="14" width="8" height="9" fill="#000000"/>
+<rect x="29" y="15" width="6" height="8" fill="#2A1B3D"/>
+<!-- Принцесса Пич открывает окно и машет -->
+<g class="castle-peach">
+<rect x="31" y="15" width="2" height="1" fill="#FBD000"/>
+<rect x="30" y="16" width="4" height="2" fill="#FFF275"/>
+<rect x="31" y="17" width="2" height="2" fill="#FDB97D"/>
+<rect x="30" y="19" width="4" height="4" fill="#FF69B4"/>
+<rect x="34" y="17" width="1" height="2" fill="#FDB97D"/>
+</g>
+<!-- Левая и правая боковые башни -->
+<rect x="8" y="20" width="14" height="36" fill="#000000"/>
+<rect x="9" y="21" width="12" height="35" fill="#E8B888"/>
+<rect x="8" y="18" width="3" height="3" fill="#E52521"/>
+<rect x="14" y="18" width="3" height="3" fill="#E52521"/>
+<rect x="19" y="18" width="3" height="3" fill="#E52521"/>
+<rect x="42" y="20" width="14" height="36" fill="#000000"/>
+<rect x="43" y="21" width="12" height="35" fill="#E8B888"/>
+<rect x="42" y="18" width="3" height="3" fill="#E52521"/>
+<rect x="47" y="18" width="3" height="3" fill="#E52521"/>
+<rect x="53" y="18" width="3" height="3" fill="#E52521"/>
+<!-- Левое окно с Тоадом -->
+<rect x="12" y="25" width="6" height="7" fill="#000000"/>
+<rect x="13" y="26" width="4" height="6" fill="#2A1B3D"/>
+<g class="castle-toad">
+<rect x="13" y="26" width="4" height="2" fill="#FFFFFF"/>
+<rect x="14" y="26" width="2" height="1" fill="#E52521"/>
+<rect x="14" y="28" width="2" height="2" fill="#FDB97D"/>
+<rect x="13" y="30" width="4" height="2" fill="#0058F8"/>
+</g>
+<!-- Правое окно -->
+<rect x="46" y="25" width="6" height="7" fill="#000000"/>
+<rect x="47" y="26" width="4" height="6" fill="#FBD000"/>
+<!-- Основной корпус замка -->
+<rect x="18" y="26" width="28" height="30" fill="#000000"/>
+<rect x="19" y="27" width="26" height="29" fill="#F8D8B0"/>
+<!-- Зубцы основной стены -->
+<rect x="19" y="24" width="3" height="3" fill="#E52521"/>
+<rect x="25" y="24" width="3" height="3" fill="#E52521"/>
+<rect x="31" y="24" width="3" height="3" fill="#E52521"/>
+<rect x="37" y="24" width="3" height="3" fill="#E52521"/>
+<rect x="42" y="24" width="3" height="3" fill="#E52521"/>
+<!-- Главные арочные ворота -->
+<rect x="26" y="40" width="12" height="16" fill="#000000"/>
+<rect x="28" y="38" width="8" height="2" fill="#000000"/>
+<!-- Луиджи выходит из ворот и празднует в прыжке -->
+<g class="castle-luigi">
+<rect x="29" y="45" width="4" height="2" fill="#43B047"/>
+<rect x="29" y="47" width="4" height="3" fill="#FDB97D"/>
+<rect x="29" y="50" width="4" height="4" fill="#43B047"/>
+<rect x="30" y="50" width="2" height="5" fill="#0058F8"/>
+<rect x="33" y="48" width="1" height="2" fill="#FFFFFF"/>
+</g>
+<!-- Йоши прогуливается перед замком -->
+<g class="castle-yoshi">
+<rect x="30" y="48" width="3" height="3" fill="#43B047"/>
+<rect x="33" y="48" width="3" height="3" fill="#43B047"/>
+<rect x="29" y="51" width="4" height="3" fill="#43B047"/>
+<rect x="28" y="50" width="1" height="2" fill="#E52521"/>
+<rect x="29" y="54" width="2" height="2" fill="#FC9838"/>
+<rect x="32" y="54" width="2" height="2" fill="#FC9838"/>
+</g>
+</svg>
+<div class="mario-ground-bricks"></div>
+</div>
+<!-- Сцена приветствия в стиле Super Mario (вылезает из трубы -> комикс-текст -> падает в трубу) -->
+<div id="mario-welcome-overlay">
+<div class="mario-speech-bubble" id="mario-speech-bubble"></div>
+<!-- Пиксельный Марио в трубе -->
+<svg class="mario-pipe-actor" id="mario-pipe-actor" viewBox="0 0 16 20" shape-rendering="crispEdges">
+<rect x="4" y="1" width="7" height="2" fill="#E52521"/>
+<rect x="3" y="3" width="10" height="2" fill="#E52521"/>
+<rect x="3" y="5" width="3" height="3" fill="#6B3E08"/>
+<rect x="6" y="5" width="6" height="5" fill="#FDB97D"/>
+<rect x="9" y="5" width="1" height="2" fill="#000000"/>
+<rect x="11" y="7" width="3" height="2" fill="#FDB97D"/>
+<rect x="8" y="8" width="5" height="2" fill="#6B3E08"/>
+<rect x="3" y="10" width="10" height="6" fill="#E52521"/>
+<rect x="5" y="10" width="6" height="8" fill="#0058F8"/>
+<rect x="6" y="12" width="1" height="1" fill="#FBD000"/>
+<rect x="9" y="12" width="1" height="1" fill="#FBD000"/>
+<rect x="1" y="11" width="2" height="3" fill="#FFFFFF"/>
+<rect x="13" y="11" width="2" height="3" fill="#FFFFFF"/>
+</svg>
+<!-- Зелёная труба -->
+<svg class="mario-warp-pipe" viewBox="0 0 24 22" shape-rendering="crispEdges">
+<rect x="0" y="0" width="24" height="7" fill="#000000"/>
+<rect x="1" y="1" width="22" height="5" fill="#43B047"/>
+<rect x="3" y="1" width="3" height="5" fill="#8CE86B"/>
+<rect x="18" y="1" width="3" height="5" fill="#1E7B22"/>
+<rect x="2" y="7" width="20" height="15" fill="#000000"/>
+<rect x="3" y="7" width="18" height="15" fill="#43B047"/>
+<rect x="5" y="7" width="3" height="15" fill="#8CE86B"/>
+<rect x="16" y="7" width="3" height="15" fill="#1E7B22"/>
+</svg>
+<div class="mario-stage-ground"></div>
+</div>
+<!-- Крупный план: Марио пробегает мимо камеры перед главным экраном -->
+<svg class="mario-camera-wipe" id="mario-camera-wipe" viewBox="0 0 16 18" shape-rendering="crispEdges">
+<rect x="4" y="0" width="7" height="2" fill="#E52521"/>
+<rect x="3" y="2" width="10" height="2" fill="#E52521"/>
+<rect x="3" y="4" width="3" height="3" fill="#6B3E08"/>
+<rect x="6" y="4" width="6" height="5" fill="#FDB97D"/>
+<rect x="9" y="4" width="1" height="2" fill="#000000"/>
+<rect x="11" y="6" width="3" height="2" fill="#FDB97D"/>
+<rect x="8" y="7" width="5" height="2" fill="#6B3E08"/>
+<rect x="3" y="9" width="10" height="5" fill="#E52521"/>
+<rect x="5" y="9" width="6" height="6" fill="#0058F8"/>
+<rect x="6" y="11" width="1" height="1" fill="#FBD000"/>
+<rect x="9" y="11" width="1" height="1" fill="#FBD000"/>
+<rect x="13" y="8" width="3" height="3" fill="#FFFFFF"/>
+<rect x="0" y="10" width="3" height="3" fill="#FFFFFF"/>
+<rect x="2" y="15" width="4" height="3" fill="#6B3E08"/>
+<rect x="10" y="14" width="4" height="3" fill="#6B3E08"/>
+</svg>
+<div id="toast">Уведомление</div>
+<!-- =====================================================================
+ЭКРАН 1: АВТОРИЗАЦИЯ / РЕГИСТРАЦИЯ
+===================================================================== -->
+<div id="auth-screen" class="screen active">
+<div class="auth-top-bar">
+<button type="button" class="icon-btn" id="btn-auth-settings" aria-label="Настройки">
+<span class="dyn-icon" data-icon="settings"></span>
+</button>
+</div>
+<div class="auth-center">
+<div class="dedsec-sticker-banner">// DEDSEC_OS v2.0 //</div>
+<h1 class="nova-hero-title shimmer-text">DedSec</h1>
+<div class="auth-card shimmer-border">
+<div class="auth-choice-group" id="auth-choice-group">
+<button type="button" class="btn-nova" id="btn-show-register">Регистрация</button>
+<button type="button" class="btn-nova-outline" id="btn-show-login">
+<span class="shimmer-text">Вход</span>
+</button>
+</div>
+<div class="auth-form-group" id="auth-form-group">
+<div class="auth-form-title shimmer-text" id="auth-form-title">Регистрация</div>
+<input type="text" id="auth-nick" class="ios-input" placeholder="Ник" autocomplete="off" autocorrect="off" autocapitalize="none">
+<input type="password" id="auth-pass" class="ios-input" placeholder="Пароль" autocomplete="off">
+<button type="button" class="btn-nova" id="btn-auth-submit">Продолжить</button>
+<button type="button" class="btn-back-link" id="btn-auth-back">Назад</button>
+</div>
+</div>
+</div>
+<div style="height: 20px;"></div>
+</div>
+<!-- =====================================================================
+ЭКРАН 2: ПРИВЕТСТВЕННАЯ ЗАСТАВКА
+===================================================================== -->
+<div id="welcome-screen" class="screen">
+<div class="welcome-box">
+<div class="welcome-sub">DEDSEC</div>
+<div id="welcome-message" class="welcome-text shimmer-text">Добро пожаловать в DedSec</div>
+</div>
+</div>
+<!-- =====================================================================
+ЭКРАН 3: ГЛАВНОЕ ОКНО (СПИСОК ЧАТОВ И НАСТРОЙКИ)
+===================================================================== -->
+<div id="main-screen" class="screen">
+<div class="app-header">
+<div class="header-brand shimmer-text">DedSec</div>
+<div class="header-actions" id="contacts-header-actions">
+<button type="button" class="btn-pill" id="btn-select-mode">
+<span class="shimmer-text">Выбрать</span>
+</button>
+<button type="button" class="btn-plus" id="btn-open-add-friend" aria-label="Добавить друга">
+<span class="shimmer-text">+</span>
+</button>
+</div>
+</div>
+<!-- Вкладка 1: Контакты -->
+<div id="tab-contacts" class="tab-content active">
+<div id="empty-contacts-box" class="empty-state">
+<button type="button" class="empty-state-btn" id="btn-empty-add">
+<span class="shimmer-text">Добавьте друзей</span>
+</button>
+</div>
+<div id="contact-list" class="contact-list"></div>
+</div>
+<!-- Вкладка 2: Настройки -->
+<div id="tab-settings" class="tab-content">
+<div class="settings-section">
+<span class="settings-label">Выбор интерфейса</span>
+<div class="theme-grid">
+<button type="button" class="theme-option" data-theme-choice="dedsec">
+<span class="theme-swatch" style="border-radius: 3px; border: 1.5px solid #fff; background: repeating-conic-gradient(#050505 0% 25%, #BD00FF 0% 50%) 50% / 8px 8px;"></span>
+<span>DedSec WD2</span>
+</button>
+<button type="button" class="theme-option" data-theme-choice="mario">
+<span class="theme-swatch" style="border-radius: 3px; border: 1.5px solid #000; background: linear-gradient(135deg, #E52521 50%, #FBD000 50%);"></span>
+<span>Super Mario</span>
+</button>
+<button type="button" class="theme-option" data-theme-choice="green">
+<span class="theme-swatch" style="background: linear-gradient(135deg, #065F46, #34D399);"></span>
+<span>Зелёный</span>
+</button>
+<button type="button" class="theme-option" data-theme-choice="blue">
+<span class="theme-swatch" style="background: linear-gradient(135deg, #1E3A8A, #38BDF8);"></span>
+<span>Синий</span>
+</button>
+<button type="button" class="theme-option" data-theme-choice="purple">
+<span class="theme-swatch" style="background: linear-gradient(135deg, #581C87, #E879F9);"></span>
+<span>Лиловый</span>
+</button>
+</div>
+</div>
+<div class="settings-section">
+<span class="settings-label">Мой профиль (<span id="settings-my-username"></span>)</span>
+<input type="text" id="settings-bio" class="ios-input" placeholder="Описание (статус о себе)">
+<input type="text" id="settings-bday" class="ios-input" placeholder="Дата рождения (например, 14.08)">
+<button type="button" class="btn-nova" id="btn-save-my-profile">Сохранить профиль</button>
+</div>
+<div class="settings-section">
+<button type="button" class="btn-nova-outline" id="btn-logout" style="color: var(--danger);">Выйти из аккаунта</button>
+</div>
+</div>
+<!-- Нижняя панель -->
+<div class="bottom-bar">
+<div class="nav-tabs-wrap">
+<button type="button" class="nav-tab active" data-tab="contacts">
+<span class="dyn-icon" data-icon="contacts"></span>
+<span>Контакты</span>
+</button>
+<button type="button" class="nav-tab" data-tab="settings">
+<span class="dyn-icon" data-icon="settings"></span>
+<span>Настройки</span>
+</button>
+</div>
+<div class="bulk-actions-wrap">
+<button type="button" class="bulk-btn danger" id="btn-bulk-delete" aria-label="Удалить">
+<span class="dyn-icon" data-icon="trash"></span>
+</button>
+<button type="button" class="bulk-btn" id="btn-bulk-pin" aria-label="Закрепить">
+<span class="dyn-icon" data-icon="pin"></span>
+</button>
+<button type="button" class="bulk-btn confirm" id="btn-bulk-confirm" aria-label="Подтвердить">
+<span class="dyn-icon" data-icon="check"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- =====================================================================
+ЭКРАН 4: ЧАТ С ДРУГОМ
+===================================================================== -->
+<div id="chat-screen" class="screen">
+<div class="tg-chat-header">
+<button type="button" class="tg-back-btn" id="btn-chat-back">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+<span>Назад</span>
+</button>
+<div class="tg-friend-trigger" id="btn-open-friend-profile">
+<div class="tg-friend-meta">
+<div id="chat-friend-name" class="tg-header-name shimmer-text">Друг</div>
+<div id="chat-status-text" class="tg-header-status">в сети</div>
+</div>
+<div id="chat-friend-avatar" class="tg-header-avatar">Д</div>
+</div>
+</div>
+<div id="chat-messages" class="chat-messages"></div>
+<div id="quick-replies-bar" class="quick-replies-bar"></div>
+<form class="chat-input-bar" id="chat-input-bar">
+<input type="text" id="msg-input" placeholder="Сообщение..." autocomplete="off">
+<button type="submit" class="btn-send-msg">Отправить</button>
+</form>
+</div>
+<!-- =====================================================================
+ЭКРАН 5: ПРОФИЛЬ ДРУГА
+===================================================================== -->
+<div id="profile-screen" class="screen">
+<div class="auth-top-bar">
+<button type="button" class="tg-back-btn" id="btn-profile-back">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+<span>Назад</span>
+</button>
+</div>
+<div class="profile-hero">
+<div id="profile-avatar" class="profile-big-avatar">Б</div>
+<div class="profile-name-edit-row">
+<div id="profile-alias-name" class="profile-display-name shimmer-text">Беркут</div>
+<button type="button" class="btn-pencil" id="btn-edit-alias" aria-label="Изменить имя">
+<span class="dyn-icon" data-icon="pencil"></span>
+</button>
+</div>
+</div>
+<div class="profile-info-card">
+<div>
+<div class="profile-row-label">Username</div>
+<div id="profile-username" class="profile-row-val">@berkut</div>
+</div>
+<div>
+<div class="profile-row-label">Описание</div>
+<div id="profile-bio" class="profile-row-val">Не указано</div>
+</div>
+<div>
+<div class="profile-row-label">Дата рождения</div>
+<div id="profile-bday" class="profile-row-val">Не указана</div>
+</div>
+</div>
+</div>
+<!-- =====================================================================
+МОДАЛЬНЫЕ ОКНА
+===================================================================== -->
+<!-- Модалка 1: Настройки темы на экране входа -->
+<div class="modal-overlay" id="modal-auth-settings">
+<div class="modal-box">
+<div class="modal-title shimmer-text">Выбор интерфейса</div>
+<div class="theme-grid">
+<button type="button" class="theme-option" data-theme-choice="dedsec">
+<span class="theme-swatch" style="border-radius: 3px; border: 1.5px solid #fff; background: repeating-conic-gradient(#050505 0% 25%, #BD00FF 0% 50%) 50% / 8px 8px;"></span>
+<span>DedSec WD2</span>
+</button>
+<button type="button" class="theme-option" data-theme-choice="mario">
+<span class="theme-swatch" style="border-radius: 3px; border: 1.5px solid #000; background: linear-gradient(135deg, #E52521 50%, #FBD000 50%);"></span>
+<span>Super Mario</span>
+</button>
+<button type="button" class="theme-option" data-theme-choice="green">
+<span class="theme-swatch" style="background: linear-gradient(135deg, #065F46, #34D399);"></span>
+<span>Зелёный</span>
+</button>
+<button type="button" class="theme-option" data-theme-choice="blue">
+<span class="theme-swatch" style="background: linear-gradient(135deg, #1E3A8A, #38BDF8);"></span>
+<span>Синий</span>
+</button>
+<button type="button" class="theme-option" data-theme-choice="purple">
+<span class="theme-swatch" style="background: linear-gradient(135deg, #581C87, #E879F9);"></span>
+<span>Лиловый</span>
+</button>
+</div>
+<div class="modal-actions">
+<button type="button" class="btn-nova" id="btn-close-auth-settings">Готово</button>
+</div>
+</div>
+</div>
+<!-- Модалка 2: Добавить друга по юзернейму -->
+<div class="modal-overlay" id="modal-add-friend">
+<div class="modal-box">
+<div class="modal-title shimmer-text">Добавить друга</div>
+<input type="text" id="input-friend-username" class="ios-input" placeholder="Юзернейм друга" autocomplete="off" autocorrect="off" autocapitalize="none">
+<div class="modal-actions">
+<button type="button" class="btn-nova-outline" id="btn-cancel-add-friend">Отмена</button>
+<button type="button" class="btn-nova" id="btn-confirm-add-friend">Добавить</button>
+</div>
+</div>
+</div>
+<!-- Модалка 3: Переименовать друга -->
+<div class="modal-overlay" id="modal-rename-friend">
+<div class="modal-box">
+<div class="modal-title shimmer-text">Изменить имя</div>
+<input type="text" id="input-new-alias" class="ios-input" placeholder="Новое имя контакта" autocomplete="off">
+<div class="modal-actions">
+<button type="button" class="btn-nova-outline" id="btn-cancel-rename">Отмена</button>
+<button type="button" class="btn-nova" id="btn-confirm-rename">Сохранить</button>
+</div>
+</div>
+</div>
+<script>
+// =====================================================================
+// СОСТОЯНИЕ ПРИЛОЖЕНИЯ И БЕЗОПАСНОЕ ХРАНИЛИЩЕ
+// =====================================================================
+const RELAY_BASE = "https://ntfy.sh";
+const clientId = "dedsec_" + Math.random().toString(36).substring(2, 10);
+let appState = {
+theme: "dedsec",   // Основная тема при запуске — Watch Dogs 2 / DedSec
+currentUser: null, // { username, password, bio, bday }
+accounts: {},      // username_lower -> { username, password, bio, bday }
+contacts: [],      // [{ username, alias, pinned, bio, bday, lastMsg }]
+messages: {}       // username_lower -> [{ id, text, isMe, time }]
+};
+let authMode = "register"; // "register" | "login"
+let isSelectionMode = false;
+let selectedUsernames = new Set();
+let activeChatUser = null; // username друга
+let streamController = null;
+let pollTimer = null;
+let inboxStreamController = null;
+let inboxPollTimer = null;
+let lastSeenTime = 0;
+let lastInboxTime = 0;
+const seenMsgIds = new Set();
+function loadState() {
+try {
+const raw = localStorage.getItem("dedsec_app_v6");
+if (raw) {
+const parsed = JSON.parse(raw);
+appState = { ...appState, ...parsed };
+}
+} catch (e) {}
+applyTheme(appState.theme || "dedsec", false);
+}
+function saveState() {
+try {
+localStorage.setItem("dedsec_app_v6", JSON.stringify(appState));
+} catch (e) {}
+}
+function showToast(text) {
+const el = document.getElementById("toast");
+el.textContent = text;
+el.classList.add("show");
+clearTimeout(window._toastTimer);
+window._toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+function switchScreen(screenId) {
+document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+document.getElementById(screenId).classList.add("active");
+}
+// =====================================================================
+// НАБОРЫ ИКОНОК: ОБЫЧНЫЕ И ПИКСЕЛЬНЫЕ 16-BIT
+// =====================================================================
+const ICONS_SMOOTH = {
+settings: ⁠<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>⁠,
+contacts: ⁠<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>⁠,
+trash: ⁠<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>⁠,
+pin: ⁠<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5v6l1 1 1-1v-6h5v-2l-2-2z"></path></svg>⁠,
+check: ⁠<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>⁠,
+pencil: ⁠<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>⁠
+};
+const ICONS_PIXEL = {
+settings: ⁠<svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M6 1h4v2h1l2-1 2 2-1 2v1h2v4h-2v1l1 2-2 2-2-1h-1v2H6v-2H5l-2 1-2-2 1-2v-1H0V6h2V5L1 3l2-2 2 1h1V1zm1 5v4h2V6H7z"/></svg>⁠,
+contacts: ⁠<svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="3" y="2" width="4" height="4"/><rect x="1" y="7" width="8" height="2"/><rect x="1" y="9" width="8" height="4"/><rect x="10" y="3" width="3" height="3"/><rect x="10" y="8" width="5" height="4"/></svg>⁠,
+trash: ⁠<svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="1"/><rect x="2" y="3" width="12" height="2"/><rect x="3" y="6" width="10" height="9"/><rect x="5" y="7" width="1" height="6" fill="#050505"/><rect x="8" y="7" width="1" height="6" fill="#050505"/><rect x="10" y="7" width="1" height="6" fill="#050505"/></svg>⁠,
+pin: ⁠<svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2"/><rect x="6" y="3" width="4" height="4"/><rect x="4" y="7" width="8" height="2"/><rect x="7" y="9" width="2" height="6"/></svg>⁠,
+check: ⁠<svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="12" y="3" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="8" y="7" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="4" y="7" width="2" height="2"/><rect x="2" y="5" width="2" height="2"/></svg>⁠,
+pencil: ⁠<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="11" y="1" width="4" height="4"/><rect x="9" y="3" width="2" height="2"/><rect x="7" y="5" width="2" height="2"/><rect x="5" y="7" width="2" height="2"/><rect x="3" y="9" width="2" height="2"/><rect x="1" y="11" width="4" height="4"/></svg>⁠
+};
+function updateThemeIcons(isPixel) {
+const set = isPixel ? ICONS_PIXEL : ICONS_SMOOTH;
+document.querySelectorAll(".dyn-icon").forEach(el => {
+const key = el.getAttribute("data-icon");
+if (set[key]) el.innerHTML = set[key];
+});
+}
+// =====================================================================
+// УПРАВЛЕНИЕ 5 ТЕМАМИ ИНТЕРФЕЙСА (DEDSEC, MARIO, ЗЕЛЁНАЯ, СИНЯЯ, ЛИЛОВАЯ)
+// =====================================================================
+function applyTheme(themeName, persist = true) {
+appState.theme = themeName;
+document.body.setAttribute("data-theme", themeName);
+updateThemeIcons(themeName === "dedsec" || themeName === "mario");
+document.querySelectorAll(".theme-option").forEach(btn => {
+btn.classList.toggle("active", btn.getAttribute("data-theme-choice") === themeName);
+});
+if (persist) {
+if (themeName === "dedsec") {
+playDedSecGlitchSound();
+} else if (themeName === "mario") {
+playMarioCoinSound();
+} else {
+playPixelClickSound();
+}
+if (appState.currentUser) {
+syncHelperBotForTheme(appState.currentUser.username);
+}
+saveState();
+renderContacts();
+}
+}
+function launchWelcomeAndMain(displayName) {
+if (appState.theme === "mario") {
+launchMarioWelcomeSequence(displayName);
+return;
+}
+playNovaWelcomeSound();
+document.getElementById("welcome-message").textContent = ⁠Добро пожаловать в DedSec, ${displayName}⁠;
+switchScreen("welcome-screen");
+setTimeout(() => {
+try {
+syncHelperBotForTheme(displayName);
+} catch (e) {}
+initMainScreen();
+startInboxListener();
+switchScreen("main-screen");
+setTimeout(() => {
+const bot = appState.contacts.find(c => c.isBot);
+if (bot && bot.unread > 0) {
+playIncomingNotifySound();
+showToast(⁠${bot.alias}: Новое сообщение (1)⁠);
+}
+}, 420);
+}, 2200);
+}
+// =====================================================================
+// СПЕЦИАЛЬНАЯ СЦЕНА ПРИВЕТСТВИЯ MARIO (ТРУБА -> РЕЧЬ -> ПРОБЕЖКА МИМО КАМЕРЫ)
+// =====================================================================
+function launchMarioWelcomeSequence(displayName) {
+const overlay = document.getElementById("mario-welcome-overlay");
+const actor = document.getElementById("mario-pipe-actor");
+const bubble = document.getElementById("mario-speech-bubble");
+const cameraWipe = document.getElementById("mario-camera-wipe");
+actor.classList.remove("emerged");
+bubble.classList.remove("visible");
+bubble.textContent = "";
+cameraWipe.classList.remove("running");
+overlay.classList.add("active");
+playMarioThemeJingle();
+// 1. Марио вылезает из зелёной трубы
+setTimeout(() => {
+playMarioPipeSound();
+actor.classList.add("emerged");
+}, 220);
+// 2. Появляется комикс-облачко и посимвольно печатается "Привет, ник!"
+setTimeout(() => {
+bubble.classList.add("visible");
+const fullGreeting = ⁠Привет, ${displayName}!⁠;
+let charIdx = 0;
+const typeInterval = setInterval(() => {
+if (charIdx < fullGreeting.length) {
+bubble.textContent += fullGreeting.charAt(charIdx);
+playMarioTalkBlip();
+charIdx++;
+} else {
+clearInterval(typeInterval);
+}
+}, 70);
+}, 980);
+// 3. Марио прячет облачко и падает обратно в зелёную трубу
+setTimeout(() => {
+bubble.classList.remove("visible");
+playMarioPipeSound();
+actor.classList.remove("emerged");
+}, 2750);
+// 4. Крупным планом Марио пробегает мимо камеры (сначала быстро, потом замедляясь)
+setTimeout(() => {
+try {
+syncHelperBotForTheme(displayName);
+} catch (e) {}
+initMainScreen();
+startInboxListener();
+playMarioJumpSound();
+cameraWipe.classList.add("running");
+setTimeout(() => {
+switchScreen("main-screen");
+overlay.classList.remove("active");
+}, 780);
+setTimeout(() => {
+cameraWipe.classList.remove("running");
+const bot = appState.contacts.find(c => c.isBot);
+if (bot && bot.unread > 0) {
+playMarioCoinSound();
+showToast("Mario: Новое сообщение (1)");
+}
+}, 2200);
+}, 3450);
+}
+// =====================================================================
+// РОЛПЛЕЙ-БОТЫ НАСТАВНИКИ: "MARCUS" (DEDSEC) И "MARIO" (SUPER MARIO)
+// =====================================================================
+const MARCUS_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(⁠<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"> <rect width="16" height="16" fill="#0B0612"/> <rect x="2" y="1" width="12" height="14" fill="#1E1B2E"/> <path d="M4 2h8v2h1v8h-1v2H4v-2H3V4h1V2z" fill="#BD00FF"/> <rect x="5" y="4" width="6" height="6" fill="#121218"/> <rect x="5" y="6" width="6" height="2" fill="#00F0FF"/> <rect x="6" y="6" width="1" height="1" fill="#FFFFFF"/> <rect x="9" y="6" width="1" height="1" fill="#FFFFFF"/> <rect x="5" y="9" width="6" height="3" fill="#FFFFFF"/> <rect x="6" y="10" width="1" height="1" fill="#050505"/> <rect x="8" y="10" width="2" height="1" fill="#050505"/> </svg>⁠);
+const MARIO_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(⁠<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"> <rect width="16" height="16" fill="#5C94FC"/> <rect x="4" y="2" width="7" height="2" fill="#E52521"/> <rect x="3" y="4" width="10" height="2" fill="#E52521"/> <rect x="3" y="6" width="3" height="3" fill="#6B3E08"/> <rect x="6" y="6" width="6" height="5" fill="#FDB97D"/> <rect x="9" y="6" width="1" height="2" fill="#000000"/> <rect x="11" y="8" width="2" height="2" fill="#FDB97D"/> <rect x="8" y="9" width="5" height="2" fill="#6B3E08"/> <rect x="4" y="11" width="8" height="5" fill="#E52521"/> <rect x="5" y="11" width="6" height="5" fill="#0058F8"/> <rect x="6" y="13" width="1" height="1" fill="#FBD000"/> <rect x="9" y="13" width="1" height="1" fill="#FBD000"/> </svg>⁠);
+function getMarcusDialogTree(userNick) {
+return {
+start: {
+text: ⁠Привет, ${userNick}! Готов приобщиться к системе?⁠,
+options: [
+{ label: "Да, давай пройдемся по системе", next: "hub" },
+{ label: "Потом, пока я сам", next: "later" }
+]
+},
+later: {
+text: "Ну хорошо, заскочи когда будут вопросы. Я всегда на связи в списке контактов.",
+options: [
+{ label: "Я передумал, расскажи про систему!", next: "hub" }
+]
+},
+hub: {
+text: "Отлично! DedSec — автономный узел связи без лишних глаз. Что разберём первым?",
+options: [
+{ label: "Как добавить друга и общаться на расстоянии?", next: "guide_friends" },
+{ label: "Как закрепить или удалить чат?", next: "guide_manage" },
+{ label: "Как сменить ник другу и настроить профиль?", next: "guide_profile" },
+{ label: "Темы оформления и режим Mario", next: "guide_themes" }
+]
+},
+guide_friends: {
+text: "Всё просто: нажми «+» в правом верхнем углу экрана «Контакты» и введи точный юзернейм друга. Даже если друг ещё не добавлял тебя, как только ты напишешь ему — у него сразу появится чат с тобой и придёт уведомление!",
+options: [
+{ label: "Понятно! Что ещё умеет система?", next: "hub" },
+{ label: "Спасибо, Marcus, я готов!", next: "finish" }
+]
+},
+guide_manage: {
+text: "На экране «Контакты» нажми кнопку «Выбрать» рядом с плюсиком (как в iOS Фото). Появятся кружки для выбора: отметь нужные чаты, а снизу нажми канцелярскую закрепку (чтобы поднять чат наверх), мусорный бак (удалить) и галочку подтверждения.",
+options: [
+{ label: "Круто! Давай к другим функциям", next: "hub" },
+{ label: "Спасибо, всё ясно!", next: "finish" }
+]
+},
+guide_profile: {
+text: "Внутри любого чата нажми на имя или аватарку друга в правом верхнем углу — откроется его карточка с описанием и датой рождения. Нажми на карандаш над именем, чтобы переименовать его локально для себя. А свои данные можно заполнить в нижней вкладке «Настройки».",
+options: [
+{ label: "Назад к списку гайдов", next: "hub" },
+{ label: "Спасибо за инструктаж!", next: "finish" }
+]
+},
+guide_themes: {
+text: "В «Настройках» доступно 5 интерфейсов: хакерский DedSec WD2, игровой Super Mario (со своими звуками, анимацией трубы и ботом Mario), а также Изумрудный, Синий и Лиловый.",
+options: [
+{ label: "Вернуться к выбору тем обучения", next: "hub" },
+{ label: "Понял, погнали тестить!", next: "finish" }
+]
+},
+finish: {
+text: "Связь установлена, добро пожаловать в сеть DedSec! Если понадоблюсь — просто выбери любой вопрос снизу.",
+options: [
+{ label: "Открыть меню гайдов", next: "hub" }
+]
+}
+};
+}
+function getMarioDialogTree(userNick) {
+return {
+start: {
+text: ⁠Mamma mia! Привет, ${userNick}! It's-a me, Mario! Готов отправиться в путешествие по миру связи?⁠,
+options: [
+{ label: "Let's-a go! Покажи, как тут всё устроено!", next: "hub" },
+{ label: "Пока попрыгаю сам, спасибо!", next: "later" }
+]
+},
+later: {
+text: "Okey-dokey! Я буду ждать тебя прямо здесь у зелёной трубы. Заглядывай, если понадобится супер-звезда!",
+options: [
+{ label: "Я готов! Расскажи правила игры!", next: "hub" }
+]
+},
+hub: {
+text: "Wahoo! Выбирай любой блок с вопросом [?] снизу — я раскрою все секреты этого уровня!",
+options: [
+{ label: "[?] Как найти друзей в этом мире?", next: "guide_friends" },
+{ label: "[?] Как закреплять и удалять чаты?", next: "guide_manage" },
+{ label: "[?] Как менять имена и заполнять профиль?", next: "guide_profile" },
+{ label: "[?] Какие ещё миры (темы) тут есть?", next: "guide_themes" }
+]
+},
+guide_friends: {
+text: "Нажми «+» в правом верхнем углу и введи имя друга! Как только ты отправишь ему первое сообщение, у него на экране тут же появится наш чат и прозвенит сигнал — ему даже не придётся искать тебя вручную!",
+options: [
+{ label: "Super! Что ещё есть на уровне?", next: "hub" },
+{ label: "Спасибо, Mario, погнали!", next: "finish" }
+]
+},
+guide_manage: {
+text: "Нажми «Выбрать» сверху справа, отметь нужные чаты галочкой, а снизу используй кнопку-гвоздик, чтобы закрепить лучших друзей наверху списка, или мусорный бак для очистки!",
+options: [
+{ label: "Отлично! Давай следующий вопрос [?]", next: "hub" },
+{ label: "Всё понял, спасибо!", next: "finish" }
+]
+},
+guide_profile: {
+text: "Внутри чата нажми на имя друга справа сверху — откроется его карточка! Нажми на карандаш рядом с именем, чтобы дать ему любое прозвище. А о себе расскажи во вкладке «Настройки»!",
+options: [
+{ label: "Вернуться к блокам [?]", next: "hub" },
+{ label: "Спасибо за помощь, Mario!", next: "finish" }
+]
+},
+guide_themes: {
+text: "В «Настройках» можно переключать миры: наш солнечный Грибное Королевство (Super Mario), хакерский DedSec WD2, Изумрудный, Синий и Лиловый!",
+options: [
+{ label: "Назад к выбору подсказок", next: "hub" },
+{ label: "Wahoo! Всё ясно!", next: "finish" }
+]
+},
+finish: {
+text: "Yahoo! Ты готов к приключениям! Если понадобятся подсказки — просто нажми на любой вариант снизу!",
+options: [
+{ label: "Открыть список подсказок [?]", next: "hub" }
+]
+}
+};
+}
+function syncHelperBotForTheme(userNick) {
+const isMario = appState.theme === "mario";
+const targetKey = isMario ? "mario" : "marcus";
+const otherKey = isMario ? "marcus" : "mario";
+const targetName = isMario ? "Mario" : "Marcus";
+const targetBio = isMario
+? "Герой Грибного Королевства // Проводник 1-UP"
+: "Оператор DedSec // Наставник узла";
+appState.contacts = appState.contacts.filter(c => c.username.toLowerCase() !== otherKey);
+const exists = appState.contacts.find(c => c.username.toLowerCase() === targetKey);
+const tree = isMario ? getMarioDialogTree(userNick) : getMarcusDialogTree(userNick);
+if (!exists) {
+appState.contacts.unshift({
+username: targetName,
+alias: targetName,
+pinned: true,
+isBot: true,
+unread: 1,
+botNode: "start",
+bio: targetBio,
+bday: isMario ? "13.09" : "14.11",
+lastMsg: tree.start.text
+});
+const now = new Date();
+const timeStr = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+appState.messages[targetKey] = [{
+id: targetKey + "_init_msg",
+text: tree.start.text,
+isMe: false,
+time: timeStr
+}];
+saveState();
+}
+}
+function renderBotQuickReplies() {
+const bar = document.getElementById("quick-replies-bar");
+const inputBar = document.getElementById("chat-input-bar");
+const botKey = activeChatUser ? activeChatUser.toLowerCase() : "";
+if (botKey !== "marcus" && botKey !== "mario") {
+bar.classList.remove("active");
+bar.innerHTML = "";
+inputBar.style.display = "flex";
+return;
+}
+inputBar.style.display = "none";
+bar.innerHTML = "";
+const contact = appState.contacts.find(c => c.username.toLowerCase() === botKey);
+const nodeKey = (contact && contact.botNode) ? contact.botNode : "start";
+const nick = appState.currentUser ? appState.currentUser.username : "Агент";
+const tree = botKey === "mario" ? getMarioDialogTree(nick) : getMarcusDialogTree(nick);
+const node = tree[nodeKey] || tree.start;
+node.options.forEach(opt => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "quick-reply-btn";
+btn.textContent = opt.label;
+btn.addEventListener("click", () => handleBotChoice(botKey, opt.label, opt.next));
+bar.appendChild(btn);
+});
+bar.classList.add("active");
+}
+function handleBotChoice(botKey, userText, nextNodeKey) {
+playUiClickSound(true);
+const now = new Date();
+const timeStr = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+if (!appState.messages[botKey]) appState.messages[botKey] = [];
+appState.messages[botKey].push({
+id: "u_" + Date.now(),
+text: userText,
+isMe: true,
+time: timeStr
+});
+renderChatMessages();
+const nick = appState.currentUser ? appState.currentUser.username : "Агент";
+const tree = botKey === "mario" ? getMarioDialogTree(nick) : getMarcusDialogTree(nick);
+const nextNode = tree[nextNodeKey] || tree.hub;
+const contact = appState.contacts.find(c => c.username.toLowerCase() === botKey);
+if (contact) {
+contact.botNode = nextNodeKey;
+}
+document.getElementById("chat-status-text").textContent = "печатает...";
+setTimeout(() => {
+if (!activeChatUser || activeChatUser.toLowerCase() !== botKey) return;
+document.getElementById("chat-status-text").textContent = botKey === "mario" ? "1-UP // онлайн" : "dedsec // наставник";
+appState.messages[botKey].push({
+id: "m_" + Date.now(),
+text: nextNode.text,
+isMe: false,
+time: timeStr
+});
+if (contact) {
+contact.lastMsg = nextNode.text;
+contact.unread = 0;
+}
+saveState();
+playIncomingNotifySound();
+renderChatMessages();
+renderBotQuickReplies();
+}, 420);
+}
+// =====================================================================
+// ЗВУКОВОЙ ДВИЖОК (DEDSEC 8-BIT + ФИРМЕННЫЕ ЗВУКИ SUPER MARIO BROS)
+// =====================================================================
+function getAudioContext() {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (!AudioCtx) return null;
+if (!window._novaAudioCtx) {
+window._novaAudioCtx = new AudioCtx();
+}
+if (window._novaAudioCtx.state === "suspended") {
+window._novaAudioCtx.resume();
+}
+return window._novaAudioCtx;
+}
+function playMarioCoinSound() {
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "square";
+osc.frequency.setValueAtTime(987.77, now);
+osc.frequency.setValueAtTime(1318.51, now + 0.08);
+gain.gain.setValueAtTime(0.055, now);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.44);
+} catch (e) {}
+}
+function playMarioJumpSound() {
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "square";
+osc.frequency.setValueAtTime(260, now);
+osc.frequency.exponentialRampToValueAtTime(760, now + 0.16);
+gain.gain.setValueAtTime(0.045, now);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.19);
+} catch (e) {}
+}
+function playMarioPipeSound() {
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+[0, 0.11, 0.22].forEach(offset => {
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "square";
+osc.frequency.setValueAtTime(520, now + offset);
+osc.frequency.exponentialRampToValueAtTime(160, now + offset + 0.09);
+gain.gain.setValueAtTime(0.045, now + offset);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.095);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now + offset);
+osc.stop(now + offset + 0.1);
+});
+} catch (e) {}
+}
+function playMarioTalkBlip() {
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "square";
+osc.frequency.setValueAtTime(660, now);
+gain.gain.setValueAtTime(0.025, now);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.04);
+} catch (e) {}
+}
+function playMarioThemeJingle() {
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const notes = [
+{ f: 659.25, t: 0.00, d: 0.11 },
+{ f: 659.25, t: 0.14, d: 0.11 },
+{ f: 659.25, t: 0.38, d: 0.11 },
+{ f: 523.25, t: 0.62, d: 0.11 },
+{ f: 659.25, t: 0.76, d: 0.14 },
+{ f: 783.99, t: 1.02, d: 0.22 },
+{ f: 392.00, t: 1.44, d: 0.24 }
+];
+notes.forEach(n => {
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "square";
+osc.frequency.setValueAtTime(n.f, now + n.t);
+gain.gain.setValueAtTime(0.05, now + n.t);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now + n.t);
+osc.stop(now + n.t + n.d + 0.02);
+});
+} catch (e) {}
+}
+function playUiClickSound(high = false) {
+if (appState.theme === "mario") {
+if (high) playMarioJumpSound();
+else playMarioTalkBlip();
+return;
+}
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const isDedSec = appState.theme === "dedsec";
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = isDedSec ? "square" : "sine";
+const baseFreq = high ? 880 : 620;
+osc.frequency.setValueAtTime(baseFreq, now);
+osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + 0.045);
+gain.gain.setValueAtTime(isDedSec ? 0.03 : 0.045, now);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.06);
+} catch (e) {}
+}
+function playSendMessageSound() {
+if (appState.theme === "mario") {
+playMarioJumpSound();
+return;
+}
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const isDedSec = appState.theme === "dedsec";
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = isDedSec ? "sawtooth" : "triangle";
+osc.frequency.setValueAtTime(520, now);
+osc.frequency.exponentialRampToValueAtTime(1040, now + 0.09);
+gain.gain.setValueAtTime(0.045, now);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.12);
+} catch (e) {}
+}
+function playActionSound(type) {
+if (appState.theme === "mario") {
+if (type === "delete") playMarioPipeSound();
+else playMarioCoinSound();
+return;
+}
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+if (type === "delete") {
+osc.type = "sawtooth";
+osc.frequency.setValueAtTime(320, now);
+osc.frequency.exponentialRampToValueAtTime(130, now + 0.16);
+} else if (type === "pin") {
+osc.type = "triangle";
+osc.frequency.setValueAtTime(740, now);
+osc.frequency.setValueAtTime(1110, now + 0.06);
+} else {
+osc.type = "sine";
+osc.frequency.setValueAtTime(660, now);
+osc.frequency.setValueAtTime(990, now + 0.07);
+}
+gain.gain.setValueAtTime(0.045, now);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.19);
+} catch (e) {}
+}
+function playIncomingNotifySound() {
+if (appState.theme === "mario") {
+playMarioCoinSound();
+return;
+}
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const isDedSec = appState.theme === "dedsec";
+const pulses = [
+{ freq: 880, time: 0.00, dur: 0.09, type: isDedSec ? "square" : "sine", vol: 0.05 },
+{ freq: 1318.5, time: 0.11, dur: 0.16, type: isDedSec ? "square" : "triangle", vol: 0.055 }
+];
+pulses.forEach(p => {
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = p.type;
+osc.frequency.setValueAtTime(p.freq, now + p.time);
+gain.gain.setValueAtTime(0.0001, now + p.time);
+gain.gain.linearRampToValueAtTime(p.vol, now + p.time + 0.015);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + p.time + p.dur);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now + p.time);
+osc.stop(now + p.time + p.dur + 0.02);
+});
+} catch (e) {}
+}
+function playPixelClickSound() {
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "square";
+osc.frequency.setValueAtTime(920, now);
+osc.frequency.setValueAtTime(1380, now + 0.04);
+gain.gain.setValueAtTime(0.04, now);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.11);
+} catch (e) {}
+}
+function playDedSecGlitchSound() {
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const steps = [
+{ freq: 330, time: 0.00, dur: 0.07 },
+{ freq: 660, time: 0.06, dur: 0.07 },
+{ freq: 493.88, time: 0.12, dur: 0.08 },
+{ freq: 987.77, time: 0.19, dur: 0.18 },
+{ freq: 1318.5, time: 0.30, dur: 0.32 }
+];
+steps.forEach(s => {
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "square";
+osc.frequency.setValueAtTime(s.freq, now + s.time);
+gain.gain.setValueAtTime(0.0001, now + s.time);
+gain.gain.linearRampToValueAtTime(0.055, now + s.time + 0.01);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + s.time + s.dur);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now + s.time);
+osc.stop(now + s.time + s.dur + 0.02);
+});
+} catch (e) {}
+}
+function playNovaWelcomeSound() {
+if (appState.theme === "dedsec") {
+playDedSecGlitchSound();
+return;
+}
+if (appState.theme === "mario") {
+playMarioThemeJingle();
+return;
+}
+try {
+const ctx = getAudioContext();
+if (!ctx) return;
+const now = ctx.currentTime;
+const notes = [
+{ freq: 587.33, time: 0.00, dur: 0.95, vol: 0.065 },
+{ freq: 880.00, time: 0.14, dur: 1.05, vol: 0.060 },
+{ freq: 1174.66, time: 0.30, dur: 1.25, vol: 0.055 },
+{ freq: 1479.98, time: 0.48, dur: 1.45, vol: 0.050 },
+{ freq: 1760.00, time: 0.68, dur: 1.65, vol: 0.042 }
+];
+notes.forEach(n => {
+const osc = ctx.createOscillator();
+const shimmerOsc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "sine";
+shimmerOsc.type = "triangle";
+osc.frequency.setValueAtTime(n.freq, now + n.time);
+shimmerOsc.frequency.setValueAtTime(n.freq * 2, now + n.time);
+gain.gain.setValueAtTime(0.0001, now + n.time);
+gain.gain.linearRampToValueAtTime(n.vol, now + n.time + 0.14);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + n.time + n.dur);
+const shimmerGain = ctx.createGain();
+shimmerGain.gain.setValueAtTime(0.22, now + n.time);
+osc.connect(gain);
+shimmerOsc.connect(shimmerGain);
+shimmerGain.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now + n.time);
+shimmerOsc.start(now + n.time);
+osc.stop(now + n.time + n.dur + 0.05);
+shimmerOsc.stop(now + n.time + n.dur + 0.05);
+});
+} catch (e) {}
+}
+// =====================================================================
+// РЕГИСТРАЦИЯ, ВХОД И ЗАСТАВКА
+// =====================================================================
+function openAuthForm(mode) {
+authMode = mode;
+document.getElementById("auth-choice-group").style.display = "none";
+document.getElementById("auth-form-group").classList.add("visible");
+document.getElementById("auth-form-title").textContent = mode === "register" ? "Регистрация" : "Вход";
+document.getElementById("auth-nick").value = "";
+document.getElementById("auth-pass").value = "";
+document.getElementById("auth-nick").focus();
+}
+function showAuthChoice() {
+document.getElementById("auth-form-group").classList.remove("visible");
+document.getElementById("auth-choice-group").style.display = "flex";
+}
+function handleAuthSubmit() {
+const nick = document.getElementById("auth-nick").value.trim();
+const pass = document.getElementById("auth-pass").value.trim();
+if (!nick || !pass) {
+showToast("Введите ник и пароль");
+return;
+}
+const key = nick.toLowerCase();
+if (authMode === "register") {
+if (appState.accounts[key]) {
+showToast("Этот ник уже занят");
+return;
+}
+const newUser = { username: nick, password: pass, bio: "", bday: "" };
+appState.accounts[key] = newUser;
+appState.currentUser = newUser;
+saveState();
+launchWelcomeAndMain(nick);
+} else {
+const acc = appState.accounts[key];
+if (!acc || acc.password !== pass) {
+showToast("Неверный ник или пароль");
+return;
+}
+appState.currentUser = acc;
+saveState();
+launchWelcomeAndMain(acc.username);
+}
+}
+// =====================================================================
+// ГЛАВНЫЙ ЭКРАН: СПИСОК КОНТАКТОВ И РЕЖИМ ВЫБОРА (КАК В iOS ФОТО)
+// =====================================================================
+function initMainScreen() {
+exitSelectionMode();
+renderContacts();
+if (appState.currentUser) {
+document.getElementById("settings-my-username").textContent = "@" + appState.currentUser.username;
+document.getElementById("settings-bio").value = appState.currentUser.bio || "";
+document.getElementById("settings-bday").value = appState.currentUser.bday || "";
+}
+}
+function renderContacts() {
+const listEl = document.getElementById("contact-list");
+const emptyEl = document.getElementById("empty-contacts-box");
+listEl.innerHTML = "";
+if (!appState.contacts || appState.contacts.length === 0) {
+emptyEl.style.display = "flex";
+return;
+}
+emptyEl.style.display = "none";
+const sorted = [...appState.contacts].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+sorted.forEach(contact => {
+const item = document.createElement("div");
+const isSelected = selectedUsernames.has(contact.username.toLowerCase());
+item.className = "contact-item" + (contact.pinned ? " pinned" : "") + (isSelected ? " selected" : "");
+const shownName = contact.alias || contact.username;
+const initial = shownName.charAt(0).toUpperCase();
+const circle = document.createElement("div");
+circle.className = "select-circle";
+circle.innerHTML = ⁠<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>⁠;
+const avatar = document.createElement("div");
+avatar.className = "avatar-circle";
+if (contact.isBot) {
+const img = document.createElement("img");
+img.src = contact.username.toLowerCase() === "mario" ? MARIO_AVATAR_SVG : MARCUS_AVATAR_SVG;
+img.alt = shownName;
+avatar.appendChild(img);
+} else {
+avatar.textContent = initial;
+}
+const info = document.createElement("div");
+info.className = "contact-info";
+const nameRow = document.createElement("div");
+nameRow.className = "contact-name-row";
+const nameSpan = document.createElement("span");
+nameSpan.className = "contact-name shimmer-text";
+nameSpan.textContent = shownName;
+nameRow.appendChild(nameSpan);
+if (contact.pinned) {
+const pinSpan = document.createElement("span");
+pinSpan.className = "pin-badge";
+pinSpan.innerHTML = (appState.theme === "dedsec" || appState.theme === "mario")
+? ⁠<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M5 2h6v2h-1v4l2 2v1H9v4H7v-4H4v-1l2-2V4H5V2z"/></svg>⁠
+: ⁠<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5v6l1 1 1-1v-6h5v-2l-2-2z"/></svg>⁠;
+nameRow.appendChild(pinSpan);
+}
+const sub = document.createElement("div");
+sub.className = "contact-sub";
+sub.textContent = contact.lastMsg || ⁠@${contact.username}⁠;
+info.appendChild(nameRow);
+info.appendChild(sub);
+item.appendChild(circle);
+item.appendChild(avatar);
+item.appendChild(info);
+if (contact.unread && contact.unread > 0) {
+const badge = document.createElement("div");
+badge.className = "unread-badge";
+badge.textContent = contact.unread;
+item.appendChild(badge);
+}
+item.addEventListener("click", () => {
+if (isSelectionMode) {
+toggleContactSelection(contact.username);
+} else {
+playUiClickSound(false);
+openChatWith(contact.username);
+}
+});
+listEl.appendChild(item);
+});
+}
+function enterSelectionMode() {
+if (appState.contacts.length === 0) return;
+isSelectionMode = true;
+selectedUsernames.clear();
+document.body.classList.add("selection-mode");
+document.getElementById("btn-select-mode").querySelector("span").textContent = "Отмена";
+renderContacts();
+}
+function exitSelectionMode() {
+isSelectionMode = false;
+selectedUsernames.clear();
+document.body.classList.remove("selection-mode");
+const selBtn = document.getElementById("btn-select-mode");
+if (selBtn) selBtn.querySelector("span").textContent = "Выбрать";
+renderContacts();
+}
+function toggleContactSelection(username) {
+const key = username.toLowerCase();
+if (selectedUsernames.has(key)) {
+selectedUsernames.delete(key);
+} else {
+selectedUsernames.add(key);
+}
+renderContacts();
+}
+function addFriendByUsername(rawName) {
+const clean = rawName.trim().replace(/^@/, "");
+if (!clean) {
+showToast("Введите юзернейм друга");
+return;
+}
+if (appState.currentUser && clean.toLowerCase() === appState.currentUser.username.toLowerCase()) {
+showToast("Нельзя добавить самого себя");
+return;
+}
+const exists = appState.contacts.some(c => c.username.toLowerCase() === clean.toLowerCase());
+if (exists) {
+showToast("Этот контакт уже добавлен");
+return;
+}
+appState.contacts.push({
+username: clean,
+alias: clean,
+pinned: false,
+bio: "",
+bday: "",
+lastMsg: ""
+});
+saveState();
+renderContacts();
+showToast(⁠Контакт ${clean} добавлен⁠);
+}
+// =====================================================================
+// СЕТЕВОЙ ДВИЖОК ЧАТА + ПЕРСОНАЛЬНЫЙ ВХОДЯЩИЙ КАНАЛ
+// =====================================================================
+function buildUserInboxTopic(username) {
+const clean = username.trim().toLowerCase();
+let hash = 0;
+for (let i = 0; i < clean.length; i++) {
+hash = ((hash << 5) - hash) + clean.charCodeAt(i);
+hash |= 0;
+}
+const slug = clean.replace(/[^a-z0-9_]/g, "").slice(0, 18);
+return ⁠dedsec_inbox_v6_${slug}_${Math.abs(hash).toString(16)}⁠;
+}
+function startInboxListener() {
+stopInboxListener();
+if (!appState.currentUser) return;
+const inboxTopic = buildUserInboxTopic(appState.currentUser.username);
+lastInboxTime = Math.floor(Date.now() / 1000) - 86400;
+inboxStreamController = new AbortController();
+(async () => {
+try {
+const res = await fetch(⁠${RELAY_BASE}/${inboxTopic}/json?since=now⁠, {
+signal: inboxStreamController.signal
+});
+const reader = res.body.getReader();
+const decoder = new TextDecoder();
+let buf = "";
+while (appState.currentUser) {
+const { value, done } = await reader.read();
+if (done) break;
+buf += decoder.decode(value, { stream: true });
+const lines = buf.split("\n");
+buf = lines.pop();
+lines.forEach(l => { if (l.trim()) handleIncomingPacket(l, true); });
+}
+} catch (e) {}
+})();
+inboxPollTimer = setInterval(async () => {
+if (!appState.currentUser) return;
+try {
+const res = await fetch(⁠${RELAY_BASE}/${inboxTopic}/json?poll=1&since=${lastInboxTime}⁠);
+if (!res.ok) return;
+const txt = await res.text();
+txt.split("\n").forEach(l => { if (l.trim()) handleIncomingPacket(l, true); });
+} catch (e) {}
+}, 3000);
+}
+function stopInboxListener() {
+if (inboxStreamController) {
+try { inboxStreamController.abort(); } catch (e) {}
+inboxStreamController = null;
+}
+if (inboxPollTimer) {
+clearInterval(inboxPollTimer);
+inboxPollTimer = null;
+}
+}
+function buildPairTopic(userA, userB) {
+const pair = [userA.trim().toLowerCase(), userB.trim().toLowerCase()].sort();
+const joined = pair.join("dedsec_pair");
+let hash = 0;
+for (let i = 0; i < joined.length; i++) {
+hash = ((hash << 5) - hash) + joined.charCodeAt(i);
+hash |= 0;
+}
+const cleanSlug = pair.join("").replace(/[^a-z0-9]/g, "").slice(0, 18);
+return ⁠dedsec_dm_v6_${cleanSlug}_${Math.abs(hash).toString(16)}⁠;
+}
+function openChatWith(friendUsername) {
+activeChatUser = friendUsername;
+const contact = appState.contacts.find(c => c.username.toLowerCase() === friendUsername.toLowerCase());
+const displayName = contact ? (contact.alias || contact.username) : friendUsername;
+if (contact && contact.unread) {
+contact.unread = 0;
+saveState();
+}
+document.getElementById("chat-friend-name").textContent = displayName;
+const avatarEl = document.getElementById("chat-friend-avatar");
+avatarEl.innerHTML = "";
+if (contact && contact.isBot) {
+const img = document.createElement("img");
+img.src = contact.username.toLowerCase() === "mario" ? MARIO_AVATAR_SVG : MARCUS_AVATAR_SVG;
+img.alt = displayName;
+avatarEl.appendChild(img);
+} else {
+avatarEl.textContent = displayName.charAt(0).toUpperCase();
+}
+document.getElementById("chat-status-text").textContent = (contact && contact.isBot)
+? (contact.username.toLowerCase() === "mario" ? "1-UP // онлайн" : "dedsec // наставник")
+: "в сети";
+renderChatMessages();
+renderBotQuickReplies();
+switchScreen("chat-screen");
+if (contact && contact.isBot) {
+stopChatSync();
+} else {
+startChatSync(friendUsername);
+sendProfileHandshake(friendUsername);
+}
+}
+function renderChatMessages() {
+const box = document.getElementById("chat-messages");
+box.innerHTML = "";
+if (!activeChatUser) return;
+const key = activeChatUser.toLowerCase();
+const msgs = appState.messages[key] || [];
+msgs.forEach(m => {
+const row = document.createElement("div");
+row.className = "msg-row " + (m.isMe ? "me" : "other");
+const bubble = document.createElement("div");
+bubble.className = "msg-bubble " + (m.isMe ? "msg-out" : "msg-in");
+bubble.textContent = m.text;
+const time = document.createElement("div");
+time.className = "msg-time";
+time.textContent = m.time || "";
+row.appendChild(bubble);
+row.appendChild(time);
+box.appendChild(row);
+});
+box.scrollTop = box.scrollHeight;
+}
+function stopChatSync() {
+if (streamController) {
+try { streamController.abort(); } catch (e) {}
+streamController = null;
+}
+if (pollTimer) {
+clearInterval(pollTimer);
+pollTimer = null;
+}
+}
+function startChatSync(friendUsername) {
+stopChatSync();
+if (!appState.currentUser) return;
+const topic = buildPairTopic(appState.currentUser.username, friendUsername);
+lastSeenTime = Math.floor(Date.now() / 1000) - 3600;
+streamController = new AbortController();
+(async () => {
+try {
+const res = await fetch(⁠${RELAY_BASE}/${topic}/json?since=now⁠, {
+signal: streamController.signal
+});
+const reader = res.body.getReader();
+const decoder = new TextDecoder();
+let buf = "";
+while (activeChatUser) {
+const { value, done } = await reader.read();
+if (done) break;
+buf += decoder.decode(value, { stream: true });
+const lines = buf.split("\n");
+buf = lines.pop();
+lines.forEach(l => { if (l.trim()) handleIncomingPacket(l, false); });
+}
+} catch (e) {}
+})();
+pollTimer = setInterval(async () => {
+if (!activeChatUser) return;
+try {
+const res = await fetch(⁠${RELAY_BASE}/${topic}/json?poll=1&since=${lastSeenTime}⁠);
+if (!res.ok) return;
+const txt = await res.text();
+txt.split("\n").forEach(l => { if (l.trim()) handleIncomingPacket(l, false); });
+} catch (e) {}
+}, 2500);
+}
+function handleIncomingPacket(line, fromInbox = false) {
+try {
+const wrapper = JSON.parse(line);
+if (wrapper.time) {
+if (fromInbox && wrapper.time > lastInboxTime) lastInboxTime = wrapper.time;
+if (!fromInbox && wrapper.time > lastSeenTime) lastSeenTime = wrapper.time;
+}
+if (wrapper.event !== "message" || !wrapper.message) return;
+const data = JSON.parse(wrapper.message);
+if (!data.id || seenMsgIds.has(data.id)) return;
+seenMsgIds.add(data.id);
+if (!appState.currentUser || data.sender.toLowerCase() === appState.currentUser.username.toLowerCase()) return;
+const friendKey = data.sender.toLowerCase();
+let contact = appState.contacts.find(c => c.username.toLowerCase() === friendKey);
+let isBrandNewContact = false;
+if (!contact) {
+contact = {
+username: data.sender,
+alias: data.sender,
+pinned: false,
+unread: 0,
+bio: data.bio || "",
+bday: data.bday || "",
+lastMsg: ""
+};
+appState.contacts.unshift(contact);
+isBrandNewContact = true;
+}
+if (data.type === "profile_sync") {
+contact.bio = data.bio || contact.bio || "";
+contact.bday = data.bday || contact.bday || "";
+saveState();
+if (isBrandNewContact) renderContacts();
+if (document.getElementById("profile-screen").classList.contains("active")) {
+openFriendProfile();
+}
+return;
+}
+if (data.type === "chat") {
+if (!appState.messages[friendKey]) appState.messages[friendKey] = [];
+appState.messages[friendKey].push({
+id: data.id,
+text: data.text,
+isMe: false,
+time: data.time
+});
+contact.lastMsg = data.text;
+if (data.bio) contact.bio = data.bio;
+if (data.bday) contact.bday = data.bday;
+if (activeChatUser && activeChatUser.toLowerCase() === friendKey) {
+saveState();
+playIncomingNotifySound();
+renderChatMessages();
+} else {
+contact.unread = (contact.unread || 0) + 1;
+saveState();
+playIncomingNotifySound();
+renderContacts();
+showToast(⁠${contact.alias || contact.username}: ${data.text}⁠);
+}
+}
+} catch (e) {}
+}
+async function sendProfileHandshake(friendUsername) {
+if (!appState.currentUser) return;
+const topic = buildPairTopic(appState.currentUser.username, friendUsername);
+const payload = {
+id: clientId + "prof" + Date.now(),
+sender: appState.currentUser.username,
+type: "profile_sync",
+bio: appState.currentUser.bio || "",
+bday: appState.currentUser.bday || ""
+};
+try {
+await fetch(⁠${RELAY_BASE}/${topic}⁠, { method: "POST", body: JSON.stringify(payload) });
+} catch (e) {}
+}
+async function sendChatMessage() {
+const input = document.getElementById("msg-input");
+const text = input.value.trim();
+if (!text || !activeChatUser) return;
+playSendMessageSound();
+const now = new Date();
+const timeStr = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
+const msgId = clientId + "" + Date.now() + "" + Math.random().toString(36).slice(2, 6);
+seenMsgIds.add(msgId);
+const friendKey = activeChatUser.toLowerCase();
+if (!appState.messages[friendKey]) appState.messages[friendKey] = [];
+appState.messages[friendKey].push({
+id: msgId,
+text: text,
+isMe: true,
+time: timeStr
+});
+const contact = appState.contacts.find(c => c.username.toLowerCase() === friendKey);
+if (contact) contact.lastMsg = ⁠Вы: ${text}⁠;
+saveState();
+input.value = "";
+renderChatMessages();
+const pairTopic = buildPairTopic(appState.currentUser.username, activeChatUser);
+const friendInboxTopic = buildUserInboxTopic(activeChatUser);
+const payload = {
+id: msgId,
+sender: appState.currentUser.username,
+type: "chat",
+text: text,
+time: timeStr,
+bio: appState.currentUser.bio || "",
+bday: appState.currentUser.bday || ""
+};
+const bodyStr = JSON.stringify(payload);
+try {
+await Promise.all([
+fetch(⁠${RELAY_BASE}/${pairTopic}⁠, { method: "POST", body: bodyStr }),
+fetch(⁠${RELAY_BASE}/${friendInboxTopic}⁠, { method: "POST", body: bodyStr })
+]);
+} catch (e) {
+showToast("Ошибка отправки");
+}
+}
+// =====================================================================
+// СТРАНИЧКА ПРОФИЛЯ ДРУГА И ПЕРЕИМЕНОВАНИЕ ЧЕРЕЗ КАРАНДАШ
+// =====================================================================
+function openFriendProfile() {
+if (!activeChatUser) return;
+playUiClickSound(false);
+const contact = appState.contacts.find(c => c.username.toLowerCase() === activeChatUser.toLowerCase());
+const alias = contact ? (contact.alias || contact.username) : activeChatUser;
+const bigAvatar = document.getElementById("profile-avatar");
+bigAvatar.innerHTML = "";
+if (contact && contact.isBot) {
+const img = document.createElement("img");
+img.src = contact.username.toLowerCase() === "mario" ? MARIO_AVATAR_SVG : MARCUS_AVATAR_SVG;
+img.alt = alias;
+bigAvatar.appendChild(img);
+} else {
+bigAvatar.textContent = alias.charAt(0).toUpperCase();
+}
+document.getElementById("profile-alias-name").textContent = alias;
+document.getElementById("profile-username").textContent = ⁠@${activeChatUser}⁠;
+document.getElementById("profile-bio").textContent = (contact && contact.bio) ? contact.bio : "Не указано";
+document.getElementById("profile-bday").textContent = (contact && contact.bday) ? contact.bday : "Не указана";
+switchScreen("profile-screen");
+}
+// =====================================================================
+// ПРИВЯЗКА ВСЕХ СОБЫТИЙ
+// =====================================================================
+function bindAllButtons() {
+document.querySelectorAll(".theme-option").forEach(btn => {
+btn.addEventListener("click", () => {
+applyTheme(btn.getAttribute("data-theme-choice"), true);
+});
+});
+document.getElementById("btn-auth-settings").addEventListener("click", () => {
+playUiClickSound(false);
+document.getElementById("modal-auth-settings").classList.add("open");
+});
+document.getElementById("btn-close-auth-settings").addEventListener("click", () => {
+playUiClickSound(true);
+document.getElementById("modal-auth-settings").classList.remove("open");
+});
+document.getElementById("btn-show-register").addEventListener("click", () => {
+playUiClickSound(true);
+openAuthForm("register");
+});
+document.getElementById("btn-show-login").addEventListener("click", () => {
+playUiClickSound(true);
+openAuthForm("login");
+});
+document.getElementById("btn-auth-back").addEventListener("click", () => {
+playUiClickSound(false);
+showAuthChoice();
+});
+document.getElementById("btn-auth-submit").addEventListener("click", handleAuthSubmit);
+document.querySelectorAll(".nav-tab").forEach(tab => {
+tab.addEventListener("click", () => {
+playUiClickSound(false);
+const target = tab.getAttribute("data-tab");
+document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+tab.classList.add("active");
+document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+document.getElementById("tab-" + target).classList.add("active");
+document.getElementById("contacts-header-actions").style.display = target === "contacts" ? "flex" : "none";
+});
+});
+document.getElementById("btn-select-mode").addEventListener("click", () => {
+playUiClickSound(false);
+if (isSelectionMode) exitSelectionMode();
+else enterSelectionMode();
+});
+const openAddFriendModal = () => {
+playUiClickSound(true);
+document.getElementById("input-friend-username").value = "";
+document.getElementById("modal-add-friend").classList.add("open");
+document.getElementById("input-friend-username").focus();
+};
+document.getElementById("btn-open-add-friend").addEventListener("click", openAddFriendModal);
+document.getElementById("btn-empty-add").addEventListener("click", openAddFriendModal);
+document.getElementById("btn-cancel-add-friend").addEventListener("click", () => {
+playUiClickSound(false);
+document.getElementById("modal-add-friend").classList.remove("open");
+});
+document.getElementById("btn-confirm-add-friend").addEventListener("click", () => {
+playActionSound("confirm");
+const val = document.getElementById("input-friend-username").value;
+document.getElementById("modal-add-friend").classList.remove("open");
+addFriendByUsername(val);
+});
+document.getElementById("btn-bulk-delete").addEventListener("click", () => {
+if (selectedUsernames.size === 0) {
+showToast("Выберите контакты");
+return;
+}
+playActionSound("delete");
+appState.contacts = appState.contacts.filter(c => !selectedUsernames.has(c.username.toLowerCase()));
+saveState();
+showToast("Выбранные контакты удалены");
+exitSelectionMode();
+});
+document.getElementById("btn-bulk-pin").addEventListener("click", () => {
+if (selectedUsernames.size === 0) {
+showToast("Выберите контакты");
+return;
+}
+playActionSound("pin");
+appState.contacts.forEach(c => {
+if (selectedUsernames.has(c.username.toLowerCase())) {
+c.pinned = !c.pinned;
+}
+});
+saveState();
+showToast("Закрепление обновлено");
+exitSelectionMode();
+});
+document.getElementById("btn-bulk-confirm").addEventListener("click", () => {
+playActionSound("confirm");
+saveState();
+exitSelectionMode();
+});
+document.getElementById("btn-chat-back").addEventListener("click", () => {
+playUiClickSound(false);
+stopChatSync();
+activeChatUser = null;
+renderContacts();
+switchScreen("main-screen");
+});
+document.getElementById("chat-input-bar").addEventListener("submit", (e) => {
+e.preventDefault();
+sendChatMessage();
+});
+document.getElementById("btn-open-friend-profile").addEventListener("click", openFriendProfile);
+document.getElementById("btn-profile-back").addEventListener("click", () => {
+playUiClickSound(false);
+if (activeChatUser) openChatWith(activeChatUser);
+else switchScreen("main-screen");
+});
+document.getElementById("btn-edit-alias").addEventListener("click", () => {
+if (!activeChatUser) return;
+playUiClickSound(true);
+const contact = appState.contacts.find(c => c.username.toLowerCase() === activeChatUser.toLowerCase());
+document.getElementById("input-new-alias").value = contact ? (contact.alias || contact.username) : activeChatUser;
+document.getElementById("modal-rename-friend").classList.add("open");
+document.getElementById("input-new-alias").focus();
+});
+document.getElementById("btn-cancel-rename").addEventListener("click", () => {
+playUiClickSound(false);
+document.getElementById("modal-rename-friend").classList.remove("open");
+});
+document.getElementById("btn-confirm-rename").addEventListener("click", () => {
+const newAlias = document.getElementById("input-new-alias").value.trim();
+if (!newAlias || !activeChatUser) return;
+playActionSound("confirm");
+const contact = appState.contacts.find(c => c.username.toLowerCase() === activeChatUser.toLowerCase());
+if (contact) {
+contact.alias = newAlias;
+saveState();
+}
+document.getElementById("modal-rename-friend").classList.remove("open");
+document.getElementById("profile-alias-name").textContent = newAlias;
+document.getElementById("chat-friend-name").textContent = newAlias;
+renderContacts();
+showToast(⁠Имя изменено на ${newAlias}⁠);
+});
+document.getElementById("btn-save-my-profile").addEventListener("click", () => {
+if (!appState.currentUser) return;
+playActionSound("confirm");
+appState.currentUser.bio = document.getElementById("settings-bio").value.trim();
+appState.currentUser.bday = document.getElementById("settings-bday").value.trim();
+appState.accounts[appState.currentUser.username.toLowerCase()] = appState.currentUser;
+saveState();
+showToast("Профиль сохранён");
+});
+document.getElementById("btn-logout").addEventListener("click", () => {
+stopChatSync();
+stopInboxListener();
+activeChatUser = null;
+appState.currentUser = null;
+saveState();
+showAuthChoice();
+switchScreen("auth-screen");
+});
+}
+// Запуск приложения
+loadState();
+bindAllButtons();
+if (appState.currentUser) {
+syncHelperBotForTheme(appState.currentUser.username);
+initMainScreen();
+startInboxListener();
+switchScreen("main-screen");
+}
+</script>
+</body>
+</html>
