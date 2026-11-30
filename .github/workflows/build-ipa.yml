@@ -30,28 +30,30 @@ jobs:
             echo "<h1>DedSec</h1>" > "www/index.html"
           fi
 
-      - name: Install Capacitor and build iOS project
+      - name: Setup Capacitor and iOS project
         run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
           npx cap init DedSec com.dedsec.app --web-dir=www
           npx cap add ios
           npx cap sync ios
+
           if [ -f "ios/App/Podfile" ]; then
             cd ios/App && pod install --repo-update || pod install
+            cd "$GITHUB_WORKSPACE"
           fi
 
       - name: Archive IPA
         run: |
           cd "$GITHUB_WORKSPACE"
           if [ -f "ios/App/App.xcworkspace" ]; then
-            BUILD_ARGS=(-workspace ios/App/App.xcworkspace)
+            BUILD_TARGET=(-workspace ios/App/App.xcworkspace)
           else
-            BUILD_ARGS=(-project ios/App/App.xcodeproj)
+            BUILD_TARGET=(-project ios/App/App.xcodeproj)
           fi
 
           xcodebuild \
-            "${BUILD_ARGS[@]}" \
+            "${BUILD_TARGET[@]}" \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
