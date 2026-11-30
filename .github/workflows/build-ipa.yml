@@ -7,7 +7,7 @@ runs-on: macos-latest
 steps:
 - name: Checkout repository
 uses: actions/checkout@v4
-  - name: Prepare web directory
+- name: Prepare web directory
 run: |
 mkdir -p www
 if [ -f "www/DedSec.html" ]; then
@@ -21,7 +21,7 @@ test -f www/index.html
 uses: actions/setup-node@v4
 with:
 node-version: '20'
-  - name: Initialize Capacitor iOS Project
+- name: Initialize Capacitor iOS Project
 run: |
 npm init -y
 npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
