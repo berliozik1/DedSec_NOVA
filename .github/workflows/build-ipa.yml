@@ -59,7 +59,7 @@ jobs:
             TARGET_PATH="ios/App/App.xcodeproj"
           fi
 
-          xcodebuild \
+          if ! xcodebuild \
             "$TARGET_KIND" "$TARGET_PATH" \
             -scheme App \
             -configuration Release \
@@ -73,6 +73,24 @@ jobs:
             PROVISIONING_PROFILE_SPECIFIER="" \
             ENABLE_USER_SCRIPT_SANDBOXING=NO \
             SWIFT_ENABLE_EXPLICIT_MODULES=NO
+          then
+            echo "Retrying archive with project target and compatibility flags..."
+            xcodebuild \
+              -project ios/App/App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
+              -archivePath "$RUNNER_TEMP/App.xcarchive" \
+              archive \
+              CODE_SIGN_IDENTITY="" \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGNING_ALLOWED=NO \
+              PROVISIONING_PROFILE_SPECIFIER="" \
+              ENABLE_USER_SCRIPT_SANDBOXING=NO \
+              SWIFT_ENABLE_EXPLICIT_MODULES=NO \
+              CLANG_ENABLE_MODULES=YES
+          fi
 
           mkdir -p "$RUNNER_TEMP/Payload"
           cp -R "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/Payload/"
