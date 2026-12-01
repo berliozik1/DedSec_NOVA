@@ -45,33 +45,30 @@ jobs:
 
           APP_DELEGATE=$(find ios/App -name "AppDelegate.swift" | head -n 1)
           if [ -n "$APP_DELEGATE" ]; then
-            cat << 'EOF' > "$APP_DELEGATE"
-          import UIKit
-          import WebKit
-
-          @UIApplicationMain
-          class AppDelegate: UIResponder, UIApplicationDelegate, WKNavigationDelegate {
-              var window: UIWindow?
-
-              func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-                  let win = UIWindow(frame: UIScreen.main.bounds)
-                  let vc = UIViewController()
-                  let config = WKWebViewConfiguration()
-                  config.allowsInlineMediaPlayback = true
-                  let webView = WKWebView(frame: vc.view.bounds, configuration: config)
-                  webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-                  webView.scrollView.contentInsetAdjustmentBehavior = .never
-                  vc.view.addSubview(webView)
-                  if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "public") {
-                      webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
-                  }
-                  win.rootViewController = vc
-                  win.makeKeyAndVisible()
-                  self.window = win
-                  return true
-              }
-          }
-          EOF
+            printf '%s\n' \
+              'import UIKit' \
+              'import WebKit' \
+              '@UIApplicationMain' \
+              'class AppDelegate: UIResponder, UIApplicationDelegate {' \
+              '  var window: UIWindow?' \
+              '  func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {' \
+              '    let win = UIWindow(frame: UIScreen.main.bounds)' \
+              '    let vc = UIViewController()' \
+              '    let config = WKWebViewConfiguration()' \
+              '    config.allowsInlineMediaPlayback = true' \
+              '    let webView = WKWebView(frame: vc.view.bounds, configuration: config)' \
+              '    webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]' \
+              '    webView.scrollView.contentInsetAdjustmentBehavior = .never' \
+              '    vc.view.addSubview(webView)' \
+              '    if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "public") {' \
+              '      webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())' \
+              '    }' \
+              '    win.rootViewController = vc' \
+              '    win.makeKeyAndVisible()' \
+              '    self.window = win' \
+              '    return true' \
+              '  }' \
+              '}' > "$APP_DELEGATE"
           fi
 
       - name: Archive IPA
